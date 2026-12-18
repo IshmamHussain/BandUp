@@ -4,8 +4,10 @@ import * as progressModel from '../models/progressModel.js';
 import * as userModel from '../models/userModel.js';
 import { ok, fail, asyncHandler } from '../utils/helpers.js';
 import { isPositiveInt } from '../utils/validate.js';
+import { getOrSet } from '../utils/contentCache.js';
 
 const VALID_STATUSES = ['new', 'learning', 'mastered'];
+const CONTENT_TTL_MS = 10 * 60 * 1000;
 
 export const listWords = asyncHandler(async (req, res) => {
   const words = await vocabularyModel.listWords(req.user.id, {
@@ -17,7 +19,9 @@ export const listWords = asyncHandler(async (req, res) => {
 });
 
 export const listCategories = asyncHandler(async (req, res) => {
-  const categories = await vocabularyModel.listCategories();
+  const categories = await getOrSet('vocab:categories', CONTENT_TTL_MS, () =>
+    vocabularyModel.listCategories()
+  );
   return ok(res, categories);
 });
 

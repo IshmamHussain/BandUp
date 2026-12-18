@@ -3,8 +3,6 @@ import { initShell } from '../shell.js';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
 
-await initShell({ active: 'reading', title: 'Reading' });
-
 const listEl = document.getElementById('passage-list');
 
 const DIFFICULTY_STYLES = {
@@ -87,12 +85,16 @@ function testCard(test) {
   if (deleteBtn) {
     deleteBtn.addEventListener('click', async () => {
       if (!confirm('Are you sure you want to delete your attempts for this test?')) return;
+      const prevAccuracy = test.best_accuracy;
+      test.best_accuracy = null;
+      const updatedCard = testCard(test);
+      card.replaceWith(updatedCard);
       try {
         await api.deleteReadingAttempts(test.id);
         toast('History deleted successfully', 'success');
-        // Rerender the list by just reloading
-        window.location.reload();
       } catch (err) {
+        test.best_accuracy = prevAccuracy;
+        updatedCard.replaceWith(testCard(test));
         toast(err.message, 'error');
       }
     });
@@ -102,7 +104,10 @@ function testCard(test) {
 }
 
 try {
-  const tests = await api.readingTests();
+  const [, tests] = await Promise.all([
+    initShell({ active: 'reading', title: 'Reading' }),
+    api.readingTests(),
+  ]);
   listEl.innerHTML = '';
   tests.forEach((test) => listEl.appendChild(testCard(test)));
 } catch (err) {

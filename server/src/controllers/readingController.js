@@ -5,6 +5,9 @@ import * as userModel from '../models/userModel.js';
 import { ok, fail, asyncHandler, calculateIeltsBand } from '../utils/helpers.js';
 import { scoreAnswers } from '../utils/questions.js';
 import { isPositiveInt } from '../utils/validate.js';
+import { getOrSet } from '../utils/contentCache.js';
+
+const CONTENT_TTL_MS = 10 * 60 * 1000;
 
 export const listTests = asyncHandler(async (req, res) => {
   const tests = await readingModel.listTests(req.user.id);
@@ -13,7 +16,10 @@ export const listTests = asyncHandler(async (req, res) => {
 
 export const getTest = asyncHandler(async (req, res) => {
   if (!isPositiveInt(req.params.id)) return fail(res, 'Invalid test id.');
-  const test = await readingModel.getTestWithPassages(Number(req.params.id));
+  const testId = Number(req.params.id);
+  const test = await getOrSet(`reading:test:${testId}`, CONTENT_TTL_MS, () =>
+    readingModel.getTestWithPassages(testId)
+  );
   if (!test) return fail(res, 'Test not found.', 404);
   return ok(res, test);
 });
@@ -76,8 +82,10 @@ export const submitAnswers = asyncHandler(async (req, res) => {
 export const deleteAttempts = asyncHandler(async (req, res) => {
   if (!isPositiveInt(req.params.id)) return fail(res, 'Invalid test id.');
   const testId = Number(req.params.id);
-  await readingModel.deleteAttempts(req.user.id, testId);
-  await progressModel.deleteTestResults(req.user.id, 'reading', testId);
+  await Promise.all([
+    readingModel.deleteAttempts(req.user.id, testId),
+    progressModel.deleteTestResults(req.user.id, 'reading', testId),
+  ]);
   await userModel.recalculateBandEstimate(req.user.id);
   return ok(res, { message: 'Attempts deleted successfully.' });
 });

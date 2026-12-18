@@ -5,11 +5,15 @@ import * as userModel from '../models/userModel.js';
 import { evaluateEssay } from '../services/aiService.js';
 import { ok, fail, asyncHandler } from '../utils/helpers.js';
 import { isPositiveInt } from '../utils/validate.js';
+import { getOrSet } from '../utils/contentCache.js';
 
 const MAX_ESSAY_CHARS = 10000; // ~1600 words, well above any real IELTS essay
+const CONTENT_TTL_MS = 10 * 60 * 1000;
 
 export const listPrompts = asyncHandler(async (req, res) => {
-  const prompts = await writingModel.listPrompts();
+  const prompts = await getOrSet('writing:prompts', CONTENT_TTL_MS, () =>
+    writingModel.listPrompts()
+  );
   return ok(res, prompts);
 });
 

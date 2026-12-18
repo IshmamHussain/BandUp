@@ -117,6 +117,7 @@ async function loadHistory(skipOpen = false) {
     
     history.forEach((sub, index) => {
       const row = document.createElement('button');
+      row.dataset.subId = String(sub.id);
       row.className = 'w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700/50 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center gap-3 bg-white dark:bg-slate-900 stagger-card';
       row.style.animationDelay = `${index * 50}ms`;
       row.innerHTML = `
@@ -158,9 +159,12 @@ async function retryEvaluation(id) {
 
 async function deleteSubmission(id) {
   if (!confirm('Are you sure you want to delete this test?')) return;
-  
-  el('history-detail').classList.add('hidden');
-  
+
+  const detail = el('history-detail');
+  const row = el('history-list')?.querySelector(`[data-sub-id="${id}"]`);
+  detail.classList.add('hidden');
+  if (row) row.style.display = 'none';
+
   api.deleteSpeakingSubmission(id).then(() => {
     loadHistory();
     loadStats();
@@ -168,7 +172,8 @@ async function deleteSubmission(id) {
       loadProgress();
     }
   }).catch(err => {
-    el('history-detail').classList.remove('hidden');
+    detail.classList.remove('hidden');
+    if (row) row.style.display = '';
     toast('Failed to delete: ' + err.message, 'error');
   });
 }

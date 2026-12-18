@@ -7,6 +7,7 @@
   "scripts": {
     "start": "npm start --prefix server",
     "build": "npm install --prefix server",
+    "build:css": "npx --yes tailwindcss@3 -c tailwind.config.cjs -i client/css/tailwind.input.css -o client/css/tailwind.css --minify",
     "dev": "npm run dev --prefix server",
     "db:reset": "npm run db:reset --prefix server",
     "lint": "npm run lint --prefix server",

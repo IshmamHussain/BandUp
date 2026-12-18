@@ -32,7 +32,19 @@ app.use((req, res, next) => {
 
 // The frontend is plain HTML/CSS/JS served by this same Express server,
 // so cookies are first-party and no CORS configuration is needed.
-app.use(express.static(path.join(__dirname, '../../client')));
+// Static assets carry smart Cache-Control headers so browsers and any upstream
+// CDN reuse CSS/JS/media instantly while HTML always revalidates on deploy.
+app.use(express.static(path.join(__dirname, '../../client'), {
+  etag: true,
+  lastModified: true,
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    } else if (/\.(css|js|png|jpg|jpeg|webp|svg|ico|woff2?|mp3|wav)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+    }
+  },
+}));
 
 app.use('/api', apiRouter);
 

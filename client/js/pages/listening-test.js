@@ -3,17 +3,18 @@ import { initShell } from '../shell.js';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
 
-await initShell({ active: 'listening', title: 'Listening' });
-
 const el = (id) => document.getElementById(id);
 const params = new URLSearchParams(window.location.search);
 const testId = Number(params.get('id'));
 if (!testId) window.location.href = '/pages/listening.html';
 
-// ---------- Load test ----------
+// ---------- Load shell + test in parallel ----------
 let test;
 try {
-  test = await api.listeningTest(testId);
+  [, test] = await Promise.all([
+    initShell({ active: 'listening', title: 'Listening' }),
+    api.listeningTest(testId),
+  ]);
 } catch (err) {
   toast(err.message, 'error');
   setTimeout(() => (window.location.href = '/pages/listening.html'), 1200);

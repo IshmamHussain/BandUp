@@ -5,6 +5,9 @@ import * as aiService from '../services/aiService.js';
 import * as storage from '../services/storageService.js';
 import { ok, fail, asyncHandler } from '../utils/helpers.js';
 import { isPositiveInt } from '../utils/validate.js';
+import { getOrSet } from '../utils/contentCache.js';
+
+const CONTENT_TTL_MS = 10 * 60 * 1000;
 
 /** The full question text for a three-part speaking test. */
 function buildSpeakingPrompt(test) {
@@ -20,7 +23,9 @@ ${test.part3_prompt}`;
 }
 
 export const getPrompts = asyncHandler(async (req, res) => {
-  const prompts = await speakingModel.getPrompts();
+  const prompts = await getOrSet('speaking:prompts', CONTENT_TTL_MS, () =>
+    speakingModel.getPrompts()
+  );
   return ok(res, prompts);
 });
 
