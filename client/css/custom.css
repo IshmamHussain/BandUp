@@ -451,6 +451,7 @@ body > div.md\:pl-64 {
   display: grid; place-items: center;
   animation: page-in 0.2s ease;
 }
+.modal-backdrop.hidden { display: none; }
 
 /* ---- Admin data table ---- */
 .admin-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
@@ -503,6 +504,7 @@ body > div.md\:pl-64 {
   display: grid; place-items: center;
   animation: page-in 0.2s ease;
 }
+.admin-modal.hidden { display: none; }
 .admin-modal-body {
   width: 100%; max-width: 36rem; max-height: 90vh; overflow-y: auto;
   margin: 1rem; border-radius: 0.75rem;
