@@ -250,8 +250,8 @@ function criterionBar(key, criterion) {
         <span class="font-medium">${CRITERIA_LABELS[key] || key}</span>
         <span class="font-mono font-bold text-brand-600 dark:text-brand-400">${Number(criterion.band).toFixed(1)}</span>
       </div>
-      <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-        <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-cyan-500" style="width:${percent}%"></div>
+      <div class="h-1.5 rounded-full bg-washi-400/70 dark:bg-white/10 overflow-hidden">
+        <div class="h-full rounded-full bg-brand-700 dark:bg-slate-200" style="width:${percent}%"></div>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 criterion-comment"></p>
     </div>`;
@@ -341,7 +341,7 @@ function renderEvaluation(container, evaluation, { isMock = false, wordCount = n
     const list = container.querySelector('.vocab-list');
     evaluation.vocabulary_suggestions.forEach((suggestion) => {
       const chip = document.createElement('span');
-      chip.className = 'px-3 py-1.5 rounded-full text-xs bg-cyan-50 dark:bg-cyan-900/25 text-cyan-800 dark:text-cyan-300';
+      chip.className = 'px-3 py-1.5 rounded-full text-xs bg-brand-50 dark:bg-brand-900/30 border border-washi-400 dark:border-white/15 text-brand-700 dark:text-slate-200';
       chip.textContent = `${suggestion.original} → ${suggestion.better}`;
       chip.title = suggestion.context || '';
       list.appendChild(chip);
@@ -471,7 +471,7 @@ async function loadHistory() {
       const header = document.createElement('button');
       header.className = 'w-full p-4 flex items-center gap-4 text-left hover:bg-slate-50 dark:hover:bg-slate-900/50 transition z-10 relative';
       header.innerHTML = `
-        <span class="grid place-items-center w-12 h-12 rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 font-mono font-bold text-white text-lg shadow-md">
+        <span class="grid place-items-center w-12 h-12 rounded-lg bg-brand-700 dark:bg-slate-100 font-mono font-semibold text-white dark:text-ink-950 text-lg">
           ${displayScore}
         </span>
         <span class="flex-1 min-w-0">
@@ -819,7 +819,7 @@ const tabWrite = el('tab-write');
 const tabHistory = el('tab-history');
 const tabProgress = el('tab-progress');
 const ACTIVE = 'px-4 py-2 bg-brand-600 text-white';
-const INACTIVE = 'px-4 py-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+const INACTIVE = 'px-4 py-2 bg-white/75 dark:bg-ink-900/75 text-washi-600 dark:text-slate-300 hover:bg-white dark:hover:bg-ink-900 transition';
 
 function switchTab(tab) {
   const isWrite = tab === 'write';

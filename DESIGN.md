@@ -19,7 +19,7 @@ Defined in `client/js/tw-config.js` and `client/css/custom.css`:
 | **Dilute Ink** | `#606D80` (`--dilute-ink`) | `#97A6BC` | Body copy, metadata labels (≥ 4.5:1 contrast) |
 | **Feathered Gray** | `#AEB6C2` (`--feathered-gray`) | `#5B6D87` | Placeholders, muted icons, inactive indicators |
 | **Mist Hairline** | `#DDE2E8` (`--mist`) | `rgba(174, 182, 194, 0.16)` | 1px dividers, card borders, input strokes |
-| **Card Surface** | `rgba(250, 250, 248, 0.86)` | `rgba(13, 25, 45, 0.82)` | Translucent frosted Washi cards (`.card`, `.washi-surface`) |
+| **Card Surface** | `rgba(250, 250, 248, 0.78)` | `rgba(11, 22, 42, 0.76)` | Translucent frosted Washi cards (`.card`, `.washi-surface`, `backdrop-filter: blur(10px)`) |
 | **Featured Indigo Surface** | `#0A1A33` → `#071326` | `#162E54` → `#0A172D` | Featured landing Writing card & Dashboard Band Estimate card (`.card-indigo`) |
 
 ---
@@ -36,14 +36,14 @@ Loaded via Google Fonts across all 18 HTML pages:
 
 ## Interactive Material & Signature Motion
 
-- **Suminagashi Fluid Ink Engine (`client/js/suminagashi.js`)**: Procedural HTML5 Canvas rendering concentric advected marbled indigo ink rings, feathered diagonal ribbons, and a focal ink-well drop. Responds gently to pointer movement and drops fresh ink blooms on click. Supports four variants (`hero`, `auth`, `mini`, `bloom`), adapts live when `html.dark` toggles, and renders a serene still frame under `prefers-reduced-motion: reduce`.
+- **Suminagashi Fluid Ink Engine (`client/js/suminagashi.js`)**: Procedural HTML5 Canvas rendering concentric advected marbled indigo ink rings, feathered diagonal ribbons, and a focal ink-well drop. Responds gently to pointer movement and drops fresh ink blooms on click in hero/auth surfaces. Supports five variants (`hero`, `ambient`, `auth`, `mini`, `bloom`) plus `mountAmbientSuminagashi()` for a full-viewport background behind Dashboard, all study modules, and Admin pages. Adapts live when `html.dark` toggles, and renders a serene still frame under `prefers-reduced-motion: reduce`.
 - **Theme Transition (`client/js/theme.js`)**: Circular View Transitions API ripple expanding from the theme toggle button.
 
 ---
 
 ## Core Components & Layout
 
-- **Left Vertical Rail (`client/index.html`, `client/js/shell.js`, `client/js/admin-shell.js`)**: Fixed architectural rail (`212px` landing / `256px` app & admin) with circular BandUp crest, circular solid-indigo active icon badges, hairline inactive icons, and a live `Current Flow` mini Suminagashi canvas at the base. Collapses to a crisp sticky topbar + slide-out drawer on mobile.
+- **Left Vertical Rail (`client/index.html`, `client/js/shell.js`, `client/js/admin-shell.js`)**: Fixed translucent architectural rail (`212px` landing / `256px` app & admin) with circular BandUp crest, circular solid-indigo active icon badges, hairline inactive icons, and a focused footer (theme toggle on the landing page; admin shortcut and log out in the workspace — no decorative mini-canvases). Collapses to a crisp sticky topbar + slide-out drawer on mobile.
 - **Buttons**: `.btn-ink` (solid Indigo Depth in light / Paper White in dark, uppercase tracked `Jost`, `6px` radius) and `.btn-washi` (hairline bordered paper surface).
 - **Inputs**: `.input-ink` & `.admin-input` with 1px Mist borders deepening to Primary Ink on focus (no neon rings).
 - **Band Gauge (`client/js/gauge.js`)**: Semicircular 0–9 arc using Suminagashi ink stops and tabular `Jost` numeral readout.

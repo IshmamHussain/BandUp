@@ -15,7 +15,7 @@
 </head>
 <body class="min-h-screen bg-washi-200 dark:bg-ink-950 text-brand-700 dark:text-slate-100 antialiased">
 
-  <div class="md:pl-64 min-h-screen flex flex-col">
+  <div class="md:pl-64 min-h-screen flex flex-col relative z-10">
     <header id="topbar"></header>
 
     <main class="flex-1 p-4 sm:p-6 max-w-4xl w-full mx-auto page-enter">
@@ -24,10 +24,10 @@
           <h2 class="font-display font-bold text-2xl sm:text-3xl">Writing evaluation</h2>
           <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Submit an essay and get graded on all four IELTS criteria by your AI examiner.</p>
         </div>
-        <div class="flex rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden text-sm font-semibold" role="tablist">
+        <div class="flex rounded-lg border border-washi-400 dark:border-white/15 overflow-hidden text-sm font-medium backdrop-blur-md" role="tablist">
           <button id="tab-write" role="tab" aria-selected="true" class="px-4 py-2 bg-brand-600 text-white">Write</button>
-          <button id="tab-history" role="tab" aria-selected="false" class="px-4 py-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">History</button>
-          <button id="tab-progress" role="tab" aria-selected="false" class="px-4 py-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Progress</button>
+          <button id="tab-history" role="tab" aria-selected="false" class="px-4 py-2 bg-white/75 dark:bg-ink-900/75 text-washi-600 dark:text-slate-300 hover:bg-white dark:hover:bg-ink-900 transition">History</button>
+          <button id="tab-progress" role="tab" aria-selected="false" class="px-4 py-2 bg-white/75 dark:bg-ink-900/75 text-washi-600 dark:text-slate-300 hover:bg-white dark:hover:bg-ink-900 transition">Progress</button>
         </div>
       </div>
       <!-- ===== Write tab ===== -->
@@ -64,8 +64,8 @@
             <textarea id="essay-t1" rows="10" spellcheck="true"
               placeholder="Write at least 150 words for Task 1. Plan for 3 minutes, write for 15, review for 2."
               class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 outline-none transition text-sm leading-relaxed resize-y"></textarea>
-            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-3 overflow-hidden">
-              <div id="word-progress-t1" class="h-full rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 transition-all" style="width:0%"></div>
+            <div class="w-full h-1.5 rounded-full bg-washi-400/70 dark:bg-white/10 mt-3 overflow-hidden">
+              <div id="word-progress-t1" class="h-full rounded-full bg-brand-700 dark:bg-slate-200 transition-all" style="width:0%"></div>
             </div>
             <p id="target-text-t1" class="text-xs text-slate-400 mt-1.5">Task 1 target: 150+ words</p>
           </div>
@@ -103,8 +103,8 @@
             <textarea id="essay-t2" rows="14" spellcheck="true"
               placeholder="Write at least 250 words for Task 2. Plan for 5 minutes, write for 30, review for 5."
               class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 outline-none transition text-sm leading-relaxed resize-y"></textarea>
-            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-3 overflow-hidden">
-              <div id="word-progress-t2" class="h-full rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 transition-all" style="width:0%"></div>
+            <div class="w-full h-1.5 rounded-full bg-washi-400/70 dark:bg-white/10 mt-3 overflow-hidden">
+              <div id="word-progress-t2" class="h-full rounded-full bg-brand-700 dark:bg-slate-200 transition-all" style="width:0%"></div>
             </div>
             <p id="target-text-t2" class="text-xs text-slate-400 mt-1.5">Task 2 target: 250+ words</p>
           </div>
@@ -122,7 +122,7 @@
         </button>
 
         <!-- Unified Overall Score -->
-        <div id="overall-test-score" class="hidden mb-10 card bg-gradient-to-br from-brand-600 to-indigo-700 p-8 text-center text-white shadow-xl">
+        <div id="overall-test-score" class="hidden mb-10 card-indigo rounded-xl p-8 text-center text-white">
         </div>
       </section>
 

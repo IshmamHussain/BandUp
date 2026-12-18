@@ -37,7 +37,6 @@ renderGauge(el('gauge'), {
   target: Number(data.user.targetBand) || null,
   label: 'Current band',
   size: 180,
-  color: '#06b6d4' // Cyan color matching the theme
 });
 el('gauge').classList.remove('skeleton');
 

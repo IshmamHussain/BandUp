@@ -1,5 +1,10 @@
 import { api } from '../api.js';
 import { toast } from '../toast.js';
+import { initThemeToggles } from '../theme.js';
+import { mountAmbientSuminagashi } from '../suminagashi.js';
+
+initThemeToggles();
+mountAmbientSuminagashi();
 
 const el = (id) => document.getElementById(id);
 
@@ -74,11 +79,11 @@ function initWaveform(stream) {
       const x = i * (barWidth + 2);
       const y = (h - barHeight) / 2;
       
-      // Gradient from brand teal to cyan
+      // Suminagashi Indigo waveform gradient
       const gradient = ctx.createLinearGradient(x, y + barHeight, x, y);
       const isDark = document.documentElement.classList.contains('dark');
-      gradient.addColorStop(0, isDark ? 'rgba(20,184,166,0.3)' : 'rgba(13,148,136,0.2)');
-      gradient.addColorStop(1, isDark ? 'rgba(6,182,212,0.9)' : 'rgba(13,148,136,0.8)');
+      gradient.addColorStop(0, isDark ? 'rgba(125,162,209,0.28)' : 'rgba(96,109,128,0.22)');
+      gradient.addColorStop(1, isDark ? 'rgba(220,231,247,0.92)' : 'rgba(10,26,51,0.88)');
       
       ctx.fillStyle = gradient;
       ctx.beginPath();

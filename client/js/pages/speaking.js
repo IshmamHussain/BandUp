@@ -13,7 +13,7 @@ const tabPractice = el('tab-practice');
 const tabHistory = el('tab-history');
 const tabProgress = el('tab-progress');
 const ACTIVE = 'px-4 py-2 bg-brand-600 text-white';
-const INACTIVE = 'px-4 py-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+const INACTIVE = 'px-4 py-2 bg-white/75 dark:bg-ink-900/75 text-washi-600 dark:text-slate-300 hover:bg-white dark:hover:bg-ink-900 transition';
 
 function switchTab(tab) {
   const tabs = { practice: tabPractice, history: tabHistory, progress: tabProgress };
@@ -299,8 +299,8 @@ function renderSpeakingEvaluation(container, json, submissionId) {
             </span>
             <span class="text-sm font-bold font-mono text-brand-700 dark:text-brand-300">${details.band.toFixed(1)}</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mb-2 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 transition-all duration-700" style="width: ${pct}%"></div>
+          <div class="w-full h-1.5 rounded-full bg-washi-400/70 dark:bg-white/10 mb-2 overflow-hidden">
+            <div class="h-full rounded-full bg-brand-700 dark:bg-slate-200 transition-all duration-700" style="width: ${pct}%"></div>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${details.comment}</p>
         </div>

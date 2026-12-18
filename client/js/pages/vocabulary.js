@@ -252,7 +252,7 @@ function startQuiz() {
 const modeCards = el('mode-cards');
 const modeQuiz = el('mode-quiz');
 const ACTIVE = 'px-4 py-2 bg-brand-600 text-white';
-const INACTIVE = 'px-4 py-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+const INACTIVE = 'px-4 py-2 bg-white/75 dark:bg-ink-900/75 text-washi-600 dark:text-slate-300 hover:bg-white dark:hover:bg-ink-900 transition';
 
 let allWords = [];
 

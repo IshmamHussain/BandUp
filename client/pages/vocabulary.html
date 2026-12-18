@@ -14,7 +14,7 @@
 </head>
 <body class="min-h-screen bg-washi-200 dark:bg-ink-950 text-brand-700 dark:text-slate-100 antialiased">
 
-  <div class="md:pl-64 min-h-screen flex flex-col">
+  <div class="md:pl-64 min-h-screen flex flex-col relative z-10">
     <header id="topbar"></header>
 
     <main class="flex-1 p-4 sm:p-6 max-w-4xl w-full mx-auto page-enter">
@@ -23,9 +23,9 @@
           <h2 class="font-display font-bold text-2xl sm:text-3xl">Vocabulary builder</h2>
           <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Band 7–9 words. Flip the card, then rate how well you know it.</p>
         </div>
-        <div class="flex rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden text-sm font-semibold" role="tablist">
+        <div class="flex rounded-lg border border-washi-400 dark:border-white/15 overflow-hidden text-sm font-medium backdrop-blur-md" role="tablist">
           <button id="mode-cards" role="tab" aria-selected="true" class="px-4 py-2 bg-brand-600 text-white">Flashcards</button>
-          <button id="mode-quiz" role="tab" aria-selected="false" class="px-4 py-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Quiz</button>
+          <button id="mode-quiz" role="tab" aria-selected="false" class="px-4 py-2 bg-white/75 dark:bg-ink-900/75 text-washi-600 dark:text-slate-300 hover:bg-white dark:hover:bg-ink-900 transition">Quiz</button>
         </div>
       </div>
 

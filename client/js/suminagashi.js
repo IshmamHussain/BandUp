@@ -32,7 +32,7 @@ function getPalette(dark) {
  * Initialize a Suminagashi fluid ink canvas.
  * @param {HTMLCanvasElement} canvas
  * @param {object} [opts]
- * @param {'hero'|'mini'|'auth'|'bloom'} [opts.variant='hero']
+ * @param {'hero'|'ambient'|'mini'|'auth'|'bloom'} [opts.variant='hero']
  * @param {boolean} [opts.interactive=true]
  * @param {function} [opts.onFlowChange] - optional callback({ velocity, drops })
  */
@@ -83,6 +83,17 @@ export function initSuminagashi(canvas, opts = {}) {
         { x: 0.88, y: 0.85, r: 0.48, rings: 12, core: false, phase: 3.7 },
       ];
     }
+    if (variant === 'ambient') {
+      // Full-viewport Suminagashi basin for Dashboard & module workspaces:
+      // echoes the landing page's upper-right focal ink well and flowing diagonal currents
+      // while spreading gentle feathered swirls across the open margins behind translucent cards.
+      return [
+        { x: 0.88, y: 0.24, r: 0.44, rings: 22, core: true, phase: 0.2 },
+        { x: 0.64, y: 0.54, r: 0.46, rings: 16, core: false, phase: 1.7 },
+        { x: 0.22, y: 0.76, r: 0.42, rings: 15, core: false, phase: 3.1 },
+        { x: 0.92, y: 0.86, r: 0.36, rings: 13, core: false, phase: 4.5 },
+      ];
+    }
     // 'hero' — echoes the serene upper-right ink well + feathered diagonal currents
     return [
       { x: 0.84, y: 0.37, r: 0.44, rings: 24, core: true, phase: 0.0 },
@@ -119,8 +130,8 @@ export function initSuminagashi(canvas, opts = {}) {
     const featherY = Math.cos(nx * 13.0 - ny * 5.1 - t * 0.48) * 8.5;
 
     // Vortex swirl near the right ink well
-    const vx = (variant === 'mini' ? 0.48 : 0.84) * width;
-    const vy = (variant === 'mini' ? 0.62 : 0.37) * height;
+    const vx = (variant === 'mini' ? 0.48 : variant === 'ambient' ? 0.88 : 0.84) * width;
+    const vy = (variant === 'mini' ? 0.62 : variant === 'ambient' ? 0.24 : 0.37) * height;
     const dvx = px - vx;
     const dvy = py - vy;
     const distV = Math.hypot(dvx, dvy) + 1;
@@ -141,8 +152,9 @@ export function initSuminagashi(canvas, opts = {}) {
       if (dist < radius && dist > 0.001) {
         const falloff = (1 - dist / radius);
         const f2 = falloff * falloff;
-        mx = pointer.vx * f2 * 260 + (dx / dist) * f2 * 14;
-        my = pointer.vy * f2 * 260 + (dy / dist) * f2 * 14;
+        const wake = variant === 'ambient' ? 0.55 : 1;
+        mx = (pointer.vx * f2 * 260 + (dx / dist) * f2 * 14) * wake;
+        my = (pointer.vy * f2 * 260 + (dy / dist) * f2 * 14) * wake;
       }
     }
 
@@ -186,7 +198,7 @@ export function initSuminagashi(canvas, opts = {}) {
           1 +
           0.11 * Math.sin(theta * 3 + seed.phase + rIdx * 0.22) +
           0.07 * Math.cos(theta * 5 - seed.phase * 1.3 + t * 0.2);
-        const rx = cx + Math.cos(theta) * radius * wobble * (variant === 'hero' ? 1.28 : 1.08);
+        const rx = cx + Math.cos(theta) * radius * wobble * (variant === 'hero' || variant === 'ambient' ? 1.24 : 1.08);
         const ry = cy + Math.sin(theta) * radius * wobble * 0.86;
         const [ax, ay] = advect(rx, ry, t + rIdx * 0.04);
         if (s === 0) ctx.moveTo(ax, ay);
@@ -241,13 +253,15 @@ export function initSuminagashi(canvas, opts = {}) {
   // Sweeping horizontal-diagonal ink ribbons that link the drops across the basin
   function drawRibbons(t, pal) {
     if (variant === 'mini') return;
-    const ribbonCount = variant === 'hero' ? 14 : 9;
+    const ribbonCount = variant === 'hero' ? 14 : variant === 'ambient' ? 12 : 9;
     const steps = 64;
+    const startX = variant === 'ambient' ? 0.02 : 0.22;
+    const spanX = variant === 'ambient' ? 1.04 : 0.84;
     for (let i = 0; i < ribbonCount; i++) {
-      const yFrac = 0.08 + (i / ribbonCount) * 0.88;
+      const yFrac = 0.06 + (i / ribbonCount) * 0.90;
       ctx.beginPath();
       for (let s = 0; s <= steps; s++) {
-        const xFrac = 0.22 + (s / steps) * 0.84;
+        const xFrac = startX + (s / steps) * spanX;
         const px = xFrac * width;
         const py = (yFrac + 0.14 * Math.sin(xFrac * 3.8 + i * 0.45 + t * 0.22)) * height;
         const [ax, ay] = advect(px, py, t + i * 0.06);
@@ -279,7 +293,7 @@ export function initSuminagashi(canvas, opts = {}) {
   }
 
   function frame() {
-    time += 0.012;
+    time += variant === 'ambient' ? 0.0075 : 0.012;
     const prevX = pointer.x;
     const prevY = pointer.y;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
@@ -307,7 +321,7 @@ export function initSuminagashi(canvas, opts = {}) {
   };
 
   const onClick = (e) => {
-    if (!interactive || variant === 'mini') return;
+    if (!interactive || variant === 'mini' || variant === 'ambient') return;
     const rect = canvas.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
@@ -354,4 +368,30 @@ export function initSuminagashi(canvas, opts = {}) {
       canvas.removeEventListener('click', onClick);
     },
   };
+}
+
+/**
+ * Mount the full-viewport ambient Suminagashi watery ink background behind
+ * authenticated workspace pages (Dashboard, modules, and Admin).
+ * Safe to call multiple times; mounts at most once per document.
+ */
+export function mountAmbientSuminagashi() {
+  if (document.getElementById('app-suminagashi-bg')) return null;
+
+  const wrap = document.createElement('div');
+  wrap.id = 'app-suminagashi-bg';
+  wrap.className = 'suminagashi-ambient-layer';
+  wrap.setAttribute('aria-hidden', 'true');
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'w-full h-full block';
+
+  const veil = document.createElement('div');
+  veil.className = 'suminagashi-ambient-veil';
+
+  wrap.appendChild(canvas);
+  wrap.appendChild(veil);
+  document.body.prepend(wrap);
+
+  return initSuminagashi(canvas, { variant: 'ambient', interactive: true });
 }
