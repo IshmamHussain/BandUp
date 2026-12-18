@@ -17,7 +17,7 @@ const poolConfig = {
   charset: 'utf8mb4',
 };
 
-// Enable SSL if explicitly configured or when connecting to a remote/cloud database (Aiven, TiDB, Clever Cloud, etc.)
+// Enable SSL if explicitly configured or when connecting to a remote/cloud database (TiDB Cloud, Clever Cloud, etc.)
 if (
   env.db.ssl ||
   (process.env.DB_SSL !== 'false' && env.db.host && !env.db.host.includes('localhost') && !env.db.host.includes('127.0.0.1'))
