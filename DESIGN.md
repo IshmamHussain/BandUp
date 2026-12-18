@@ -36,7 +36,7 @@ Loaded via Google Fonts across all 18 HTML pages:
 
 ## Interactive Material & Signature Motion
 
-- **Suminagashi Fluid Ink Engine (`client/js/suminagashi.js`)**: Procedural HTML5 Canvas rendering concentric advected marbled indigo ink rings, feathered diagonal ribbons, and a focal ink-well drop. Responds gently to pointer movement and drops fresh ink blooms on click in hero/auth surfaces. Supports five variants (`hero`, `ambient`, `auth`, `mini`, `bloom`) plus `mountAmbientSuminagashi()` for a full-viewport background behind Dashboard, all study modules, and Admin pages. Adapts live when `html.dark` toggles, and renders a serene still frame under `prefers-reduced-motion: reduce`.
+- **Suminagashi Fluid Ink Engine (`client/js/suminagashi.js`)**: Real-time WebGL GLSL fragment shader (with graceful 2D fallback) rendering painterly triple domain-warped FBM marbled indigo currents, translucent watercolor washes, handmade Washi paper grain, a glossy elliptical ink pool with branching dendritic trails, and organic feathered chrysanthemum blooms gliding continuously in an autonomous water stream (no pointer or click interference). Supports five variants (`hero`, `ambient`, `auth`, `indigo`, `chrysanthemum`) plus `mountAmbientSuminagashi()` for a full-viewport background behind Dashboard, all study modules, and Admin pages. Crossfades seamlessly when `html.dark` toggles, pauses off-screen via `IntersectionObserver`, and renders a serene still frame under `prefers-reduced-motion: reduce`.
 - **Theme Transition (`client/js/theme.js`)**: Circular View Transitions API ripple expanding from the theme toggle button.
 
 ---

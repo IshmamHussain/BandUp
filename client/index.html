@@ -103,16 +103,16 @@
 
     <!-- ===== Hero + 4-Module Suminagashi Basin ===== -->
     <section class="relative min-h-[calc(100vh-4rem)] lg:min-h-screen flex flex-col justify-between overflow-hidden border-b border-washi-400 dark:border-white/10">
-      <!-- Live Interactive Suminagashi Fluid Ink Canvas -->
-      <canvas id="suminagashi-hero" class="absolute inset-0 w-full h-full cursor-crosshair z-0" aria-hidden="true"></canvas>
+      <!-- Autonomous Flowing Suminagashi Fluid Ink Canvas -->
+      <canvas id="suminagashi-hero" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
       <!-- Gentle legibility veil on the left reading margin -->
-      <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-[#F3F2EE]/92 via-[#F3F2EE]/55 to-transparent dark:from-[#060D1A]/94 dark:via-[#060D1A]/62 dark:to-transparent"></div>
+      <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-[#F3F2EE]/60 via-[#F3F2EE]/12 to-transparent dark:from-[#060D1A]/65 dark:via-[#060D1A]/18 dark:to-transparent"></div>
 
       <div class="relative z-10 flex-1 flex flex-col">
         <!-- Hero Copy + Bottom 4 Module Cards -->
         <div class="flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 lg:pt-24 pb-8 sm:pb-10">
           <!-- Opening Typography & Primary Actions -->
-          <div class="max-w-xl pointer-events-none">
+          <div class="max-w-xl">
             <h1 class="font-display font-light text-5xl sm:text-6xl lg:text-[4.65rem] leading-[1.06] tracking-[-0.025em] text-brand-700 dark:text-slate-50">
               Know your band.<br>
               Master every mark.
@@ -120,7 +120,7 @@
             <p class="mt-6 text-base sm:text-lg leading-relaxed text-washi-600 dark:text-slate-300 max-w-md">
               BandUp is an AI IELTS examination workspace that grades your writing and spoken recordings against all four official descriptors, and explains every reading and listening answer.
             </p>
-            <div class="mt-9 flex flex-wrap items-center gap-3.5 pointer-events-auto">
+            <div class="mt-9 flex flex-wrap items-center gap-3.5">
               <a href="/pages/register.html" id="nav-cta" class="btn-ink">
                 <span>Start Free</span>
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
@@ -135,7 +135,7 @@
           <div id="modules" class="mt-16 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <!-- Featured Deep Indigo Card: Writing AI -->
             <a href="/pages/writing.html" class="card-indigo rounded-xl p-6 flex flex-col justify-between min-h-[240px] group transition-transform duration-300 hover:-translate-y-1">
-              <canvas id="card-indigo-ink" class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" aria-hidden="true"></canvas>
+              <canvas id="card-indigo-ink" class="absolute inset-0 w-full h-full opacity-90 pointer-events-none" aria-hidden="true"></canvas>
               <div class="relative z-10">
                 <span class="font-display text-[10px] tracking-[0.18em] uppercase text-slate-300/80">Writing Examiner</span>
                 <h2 class="font-display font-light text-2xl text-white mt-2 leading-snug">Task 1 &amp; Task 2<br>Rubric Grading</h2>
@@ -148,15 +148,16 @@
             </a>
 
             <!-- Card 2: Speaking AI -->
-            <a href="/pages/speaking.html" class="washi-surface rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-all duration-300 hover:-translate-y-1">
-              <div>
+            <a href="/pages/speaking.html" class="washi-surface relative overflow-hidden rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-all duration-300 hover:-translate-y-1">
+              <canvas id="card-speaking-bloom" class="absolute inset-0 w-full h-full opacity-60 dark:opacity-50 pointer-events-none" aria-hidden="true"></canvas>
+              <div class="relative z-10">
                 <span class="font-display text-[10px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Speaking Studio</span>
                 <h2 class="font-display font-light text-2xl text-brand-700 dark:text-slate-100 mt-2 leading-snug">Voice Waveform<br>&amp; Fluency Check</h2>
-                <p class="text-sm text-washi-600 dark:text-slate-400 mt-3 leading-relaxed">Record full 3-part prompts with private audio playback, transcripts, and pronunciation notes.</p>
+                <p class="text-sm text-washi-600 dark:text-slate-300 mt-3 leading-relaxed">Record full 3-part prompts with private audio playback, transcripts, and pronunciation notes.</p>
               </div>
-              <div class="mt-6 flex items-center justify-between text-brand-700 dark:text-slate-200">
-                <span class="font-mono text-[11px] text-washi-600 dark:text-slate-400">5 full tests</span>
-                <span class="w-7 h-7 rounded-full border border-brand-700/60 dark:border-slate-300/50 grid place-items-center group-hover:bg-brand-700 group-hover:text-white dark:group-hover:bg-slate-100 dark:group-hover:text-ink-950 transition-colors">
+              <div class="relative z-10 mt-6 flex items-center justify-between text-brand-700 dark:text-slate-200">
+                <span class="font-mono text-[11px] text-washi-600 dark:text-slate-300">5 full tests</span>
+                <span class="w-7 h-7 rounded-full border border-brand-700/60 dark:border-slate-300/50 bg-[#F6F7F9]/80 dark:bg-ink-950/70 grid place-items-center group-hover:bg-brand-700 group-hover:text-white dark:group-hover:bg-slate-100 dark:group-hover:text-ink-950 transition-colors">
                   <svg class="w-3 h-3 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 </span>
               </div>
@@ -393,12 +394,10 @@
 
     initThemeToggles();
 
-    // Live Suminagashi fluid ink basins
-    initSuminagashi(document.getElementById('suminagashi-hero'), {
-      variant: 'hero',
-      interactive: true,
-    });
-    initSuminagashi(document.getElementById('card-indigo-ink'), { variant: 'bloom', interactive: false });
+    // Live Suminagashi fluid ink basins (autonomous flowing stream)
+    initSuminagashi(document.getElementById('suminagashi-hero'), { variant: 'hero' });
+    initSuminagashi(document.getElementById('card-indigo-ink'), { variant: 'indigo' });
+    initSuminagashi(document.getElementById('card-speaking-bloom'), { variant: 'chrysanthemum' });
 
     renderGauge(document.getElementById('hero-gauge'), { value: 7.5, target: 8, label: 'Sample band', size: 210 });
 

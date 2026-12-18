@@ -144,10 +144,10 @@ html.dark body::before {
   overflow: hidden;
 }
 .suminagashi-ambient-layer canvas {
-  opacity: 0.78;
+  opacity: 0.92;
 }
 .dark .suminagashi-ambient-layer canvas {
-  opacity: 0.68;
+  opacity: 0.88;
 }
 .suminagashi-ambient-veil {
   position: absolute;
@@ -155,17 +155,17 @@ html.dark body::before {
   pointer-events: none;
   background: linear-gradient(
     118deg,
-    rgba(243, 242, 238, 0.64) 0%,
-    rgba(243, 242, 238, 0.28) 54%,
-    rgba(243, 242, 238, 0.08) 100%
+    rgba(243, 242, 238, 0.50) 0%,
+    rgba(243, 242, 238, 0.18) 54%,
+    rgba(243, 242, 238, 0.04) 100%
   );
 }
 .dark .suminagashi-ambient-veil {
   background: linear-gradient(
     118deg,
-    rgba(9, 19, 36, 0.72) 0%,
-    rgba(9, 19, 36, 0.34) 54%,
-    rgba(9, 19, 36, 0.14) 100%
+    rgba(6, 13, 26, 0.56) 0%,
+    rgba(6, 13, 26, 0.22) 54%,
+    rgba(6, 13, 26, 0.08) 100%
   );
 }
 
