@@ -69,6 +69,10 @@ export const env = {
 
   ai: {
     apiKey: process.env.GEMINI_API_KEY || '',
-    model: process.env.AI_MODEL || 'gemini-2.0-flash',
+    model: process.env.AI_MODEL || 'gemini-flash-latest',
+    fallbackModels: (process.env.AI_FALLBACK_MODELS || 'gemini-2.5-flash,gemini-flash-lite-latest')
+      .split(',')
+      .map((m) => m.trim())
+      .filter(Boolean),
   },
 };
