@@ -4,11 +4,15 @@ import { env } from '../config/env.js';
 import { validateEvaluation } from './evaluationValidator.js';
 
 // Lazily instantiated singleton client for the official @google/genai SDK.
+// v1beta is required for Gemini 3.x models and -latest aliases with AQ.* keys.
 let cachedClient = null;
 let cachedKey = null;
 function getClient() {
   if (!cachedClient || cachedKey !== env.ai.apiKey) {
-    cachedClient = new GoogleGenAI({ apiKey: env.ai.apiKey });
+    cachedClient = new GoogleGenAI({
+      apiKey: env.ai.apiKey,
+      httpOptions: { apiVersion: 'v1beta' },
+    });
     cachedKey = env.ai.apiKey;
   }
   return cachedClient;
@@ -49,6 +53,8 @@ async function generateWithFallback({
     } catch (err) {
       lastError = err;
       console.warn(`Gemini model "${model}" failed:`, err?.message || err);
+      // Auth/key errors won't succeed on another model — fail fast.
+      if (err?.status === 401 || err?.status === 403) break;
     }
   }
 
