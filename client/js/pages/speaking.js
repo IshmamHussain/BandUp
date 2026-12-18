@@ -1,6 +1,7 @@
 import { initShell } from '../shell.js';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
+import { createModelBar } from '../model-bar.js';
 
 initShell({ active: 'speaking', title: 'Speaking' });
 
@@ -347,6 +348,7 @@ function renderSpeakingEvaluation(container, json, submissionId) {
   }
 
   container.innerHTML = html;
+  container.prepend(createModelBar(json.meta));
 }
 
 // --- Progress Tab ---

@@ -3,6 +3,7 @@ import { initShell } from '../shell.js';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
 import { renderGauge } from '../gauge.js';
+import { createModelBar } from '../model-bar.js';
 
 const el = (id) => document.getElementById(id);
 
@@ -292,6 +293,9 @@ function renderEvaluation(container, evaluation, { isMock = false, wordCount = n
       <h4 class="font-display font-semibold mb-2">One paragraph, rewritten at band 8</h4>
       <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 italic sample-text"></p>
     </div>`;
+
+  // 1. Prepend the examiner model provenance bar
+  container.prepend(createModelBar(evaluation.meta));
 
   // 2. Render Gauge (if not hidden)
   if (!hideOverall) {
