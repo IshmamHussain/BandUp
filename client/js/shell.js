@@ -1,9 +1,9 @@
-// App shell for authenticated pages: sidebar, topbar, auth guard.
-// Each app page calls initShell() first; it verifies the session
-// (redirecting to login if there is none) and builds the chrome.
+// App shell for authenticated student pages: Suminagashi slender left rail,
+// calm washi/indigo topbar, and auth guard.
 import { api } from './api.js';
 import { initThemeToggles } from './theme.js';
 import { toast } from './toast.js';
+import { initSuminagashi } from './suminagashi.js';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', href: '/pages/dashboard.html',
@@ -20,9 +20,9 @@ const NAV_ITEMS = [
     icon: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>' },
 ];
 
-function iconSvg(paths, cls = 'w-5 h-5') {
+function iconSvg(paths, cls = 'w-4 h-4') {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+    stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 }
 
 export async function initShell({ active, title }) {
@@ -32,49 +32,76 @@ export async function initShell({ active, title }) {
     user = await api.me();
   } catch {
     window.location.href = '/pages/login.html';
-    return new Promise(() => {}); // halt page script while redirecting
+    return new Promise(() => {});
   }
 
   document.title = `${title} · BandUp IELTS`;
 
-  // ---- Sidebar ----
+  // ---- Suminagashi Left Rail Sidebar ----
   const aside = document.createElement('aside');
   aside.id = 'sidebar';
   aside.className =
-    'fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 transition-transform ' +
-    'bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col';
+    'fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 transition-transform duration-300 ' +
+    'bg-[#F7F6F2]/95 dark:bg-[#081222]/95 backdrop-blur-md border-r border-washi-400 dark:border-white/10 flex flex-col';
   aside.innerHTML = `
-    <a href="${user.role === 'admin' ? '/pages/admin/dashboard.html' : '/pages/dashboard.html'}" class="flex items-center gap-2.5 px-6 h-16 border-b border-slate-200 dark:border-slate-800">
-      <img src="/favicon.png" alt="BandUp" class="w-8 h-8 rounded-lg">
-      <span class="font-display font-bold text-lg text-slate-900 dark:text-white">BandUp</span>
+    <a href="${user.role === 'admin' ? '/pages/admin/dashboard.html' : '/pages/dashboard.html'}"
+       class="flex flex-col items-center justify-center gap-2 px-6 py-6 border-b border-washi-400 dark:border-white/10 group">
+      <div class="w-11 h-11 rounded-full border border-brand-700/80 dark:border-slate-200/80 p-1.5 bg-white/80 dark:bg-ink-900 grid place-items-center transition-transform group-hover:scale-105">
+        <img src="/favicon.png" alt="BandUp" class="w-full h-full object-contain rounded-full">
+      </div>
+      <span class="font-display font-medium text-xs tracking-[0.26em] uppercase text-brand-700 dark:text-slate-100">BandUp</span>
     </a>
-    <nav class="flex-1 px-3 py-4 space-y-1" aria-label="Main">
-      ${NAV_ITEMS.map((item) => `
-        <a href="${item.href}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors
-           ${item.id === active
-             ? 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300'
-             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'}">
-          ${iconSvg(item.icon)}${item.label}
-        </a>`).join('')}
+
+    <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto" aria-label="Main">
+      ${NAV_ITEMS.map((item) => {
+        const isActive = item.id === active;
+        return `
+        <a href="${item.href}" class="flex items-center gap-3.5 px-3 py-2 rounded-md text-xs font-display tracking-[0.14em] uppercase transition-colors
+           ${isActive
+             ? 'text-brand-700 dark:text-white font-medium'
+             : 'text-washi-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-slate-100'}">
+          <span class="w-8 h-8 rounded-full grid place-items-center transition-colors shrink-0
+            ${isActive
+              ? 'bg-brand-700 text-white dark:bg-slate-100 dark:text-ink-950'
+              : 'border border-washi-400 dark:border-white/15 text-washi-600 dark:text-slate-400'}">
+            ${iconSvg(item.icon, 'w-3.5 h-3.5')}
+          </span>
+          <span>${item.label}</span>
+        </a>`;
+      }).join('')}
     </nav>
-    <div class="px-3 py-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+
+    <div class="px-5 py-4 border-t border-washi-400 dark:border-white/10 space-y-3">
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-display text-[10px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Current Flow</span>
+          <span class="font-mono text-[10px] text-brand-700 dark:text-slate-300">${user.target_band ? `GOAL ${Number(user.target_band).toFixed(1)}` : 'IELTS'}</span>
+        </div>
+        <div class="relative h-14 rounded-md overflow-hidden border border-washi-400 dark:border-white/10 bg-[#F3F2EE] dark:bg-ink-950">
+          <canvas id="sidebar-flow-canvas" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+
       ${user.role === 'admin' ? `
-      <a href="/pages/admin/dashboard.html" class="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
-        text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition-colors">
-        ${iconSvg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>')}
-        Admin Dashboard
+      <a href="/pages/admin/dashboard.html" class="flex w-full items-center gap-3 px-2.5 py-2 rounded-md font-display text-xs tracking-[0.12em] uppercase
+        text-brand-700 dark:text-slate-200 hover:bg-brand-700/5 dark:hover:bg-white/5 transition-colors">
+        ${iconSvg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', 'w-4 h-4')}
+        Admin Panel
       </a>` : ''}
-      <button id="logout-btn" class="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
-        text-slate-600 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors">
-        ${iconSvg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>')}
+
+      <button id="logout-btn" class="flex w-full items-center gap-3 px-2.5 py-2 rounded-md font-display text-xs tracking-[0.12em] uppercase
+        text-washi-600 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-400 transition-colors">
+        ${iconSvg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>', 'w-4 h-4')}
         Log out
       </button>
     </div>`;
   document.body.prepend(aside);
 
+  initSuminagashi(aside.querySelector('#sidebar-flow-canvas'), { variant: 'mini', interactive: false });
+
   // ---- Mobile backdrop ----
   const backdrop = document.createElement('div');
-  backdrop.className = 'fixed inset-0 z-40 bg-slate-950/50 hidden md:hidden';
+  backdrop.className = 'fixed inset-0 z-40 bg-ink-950/50 backdrop-blur-[2px] hidden md:hidden';
   backdrop.addEventListener('click', closeSidebar);
   document.body.appendChild(backdrop);
 
@@ -87,28 +114,28 @@ export async function initShell({ active, title }) {
     backdrop.classList.add('hidden');
   }
 
-  // ---- Topbar ----
+  // ---- Calm Washi Topbar ----
   const topbar = document.getElementById('topbar');
   const initial = (user.name || '?').trim().charAt(0).toUpperCase();
   topbar.className =
-    'sticky top-0 z-30 h-16 flex items-center gap-3 px-4 sm:px-6 ' +
-    'bg-white/85 dark:bg-slate-950/85 backdrop-blur border-b border-slate-200 dark:border-slate-800';
+    'sticky top-0 z-30 h-16 flex items-center gap-3 px-4 sm:px-8 ' +
+    'bg-[#F3F2EE]/88 dark:bg-[#060D1A]/88 backdrop-blur-md border-b border-washi-400 dark:border-white/10';
   topbar.innerHTML = `
-    <button id="menu-btn" class="md:hidden p-2 -ml-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Open menu">
-      ${iconSvg('<path d="M4 6h16M4 12h16M4 18h16"/>')}
+    <button id="menu-btn" class="md:hidden p-2 -ml-2 rounded-md text-brand-700 dark:text-slate-200 hover:bg-brand-700/5 dark:hover:bg-white/5" aria-label="Open menu">
+      ${iconSvg('<path d="M4 6h16M4 12h16M4 18h16"/>', 'w-5 h-5')}
     </button>
-    <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">${title}</h1>
-    <div class="ml-auto flex items-center gap-2 sm:gap-3">
-      <span id="streak-chip" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold
-        bg-amber-50 dark:bg-amber-900/25 text-amber-700 dark:text-amber-400" title="Study streak">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-3 5.5-3 9a3 3 0 0 0 6 .2C15 8 19 9 19 14a7 7 0 1 1-14 0c0-5 5-7 7-12z"/></svg>
-        <span data-streak>${user.study_streak ?? 0}</span> day${(user.study_streak ?? 0) === 1 ? '' : 's'}
+    <h1 class="font-display font-normal text-lg sm:text-xl tracking-tight text-brand-700 dark:text-slate-100">${title}</h1>
+    <div class="ml-auto flex items-center gap-3">
+      <span id="streak-chip" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono
+        border border-washi-400 dark:border-white/15 bg-white/70 dark:bg-ink-900/80 text-brand-700 dark:text-slate-200" title="Study streak">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-700 dark:bg-slate-200"></span>
+        <span><span data-streak>${user.study_streak ?? 0}</span>d streak</span>
       </span>
-      <button data-theme-toggle class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-        <span data-icon-moon>${iconSvg('<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>', 'w-5 h-5')}</span>
-        <span data-icon-sun class="hidden">${iconSvg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 'w-5 h-5')}</span>
+      <button data-theme-toggle class="p-2 rounded-md border border-transparent hover:border-washi-400 dark:hover:border-white/15 text-washi-600 dark:text-slate-300 transition-colors" aria-label="Toggle theme">
+        <span data-icon-moon>${iconSvg('<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>', 'w-4 h-4')}</span>
+        <span data-icon-sun class="hidden">${iconSvg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 'w-4 h-4')}</span>
       </button>
-      <div class="grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-brand-600 to-cyan-500 text-white text-sm font-bold" title="${user.name}">${initial}</div>
+      <div class="grid place-items-center w-8 h-8 rounded-full bg-brand-700 dark:bg-slate-100 text-white dark:text-ink-950 font-display text-xs font-medium" title="${user.name}">${initial}</div>
     </div>`;
 
   topbar.querySelector('#menu-btn').addEventListener('click', openSidebar);

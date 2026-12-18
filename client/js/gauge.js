@@ -1,6 +1,5 @@
-// Band gauge - the platform's signature element.
-// A semicircular arc from band 0 to 9 with the score in the centre.
-// Used on the landing hero, the dashboard, and writing results.
+// Band gauge — Suminagashi ink arc from band 0 to 9 with tabular numeral centre.
+// Used on the landing page, dashboard, and writing evaluation.
 
 export function renderGauge(container, { value, target = null, label = 'Current band', size = 200 }) {
   const max = 9;
@@ -8,52 +7,53 @@ export function renderGauge(container, { value, target = null, label = 'Current 
   const radius = 80;
   const circumference = Math.PI * radius; // semicircle length
   const filled = circumference * (clamped / max);
+  const gradId = `gauge-grad-${label.replace(/\W/g, '')}-${Math.floor(Math.random() * 1e5)}`;
 
   const targetMarkup = target
     ? (() => {
-        // Tick mark at the target band position on the arc.
         const angle = Math.PI * (1 - target / max);
-        const x1 = 100 + Math.cos(angle) * 68;
-        const y1 = 95 - Math.sin(angle) * 68;
-        const x2 = 100 + Math.cos(angle) * 92;
-        const y2 = 95 - Math.sin(angle) * 92;
+        const x1 = 100 + Math.cos(angle) * 69;
+        const y1 = 95 - Math.sin(angle) * 69;
+        const x2 = 100 + Math.cos(angle) * 91;
+        const y2 = 95 - Math.sin(angle) * 91;
         return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
-                  stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>`;
+                  stroke="var(--ink-target, #606D80)" stroke-width="2.5" stroke-linecap="round"/>`;
       })()
     : '';
 
   container.innerHTML = `
-    <svg viewBox="0 0 200 110" width="${size}" style="max-width:100%;height:auto" role="img"
+    <svg viewBox="0 0 200 112" width="${size}" style="max-width:100%;height:auto" role="img"
          aria-label="${label}: ${clamped} out of 9${target ? `, target ${target}` : ''}">
       <path d="M 20 95 A 80 80 0 0 1 180 95" fill="none"
-            class="band-arc-track gauge-seg" stroke="rgba(148,163,184,0.25)"
-            stroke-width="12" stroke-linecap="round"/>
+            class="band-arc-track gauge-seg" stroke="var(--mist-track, rgba(174,182,194,0.35))"
+            stroke-width="8" stroke-linecap="round"/>
       <path d="M 20 95 A 80 80 0 0 1 180 95" fill="none"
-            stroke="url(#gauge-grad-${label.replace(/\W/g, '')})"
-            stroke-width="12" stroke-linecap="round"
+            stroke="url(#${gradId})"
+            stroke-width="8" stroke-linecap="round"
             stroke-dasharray="${circumference}"
             stroke-dashoffset="${circumference}"
             class="band-arc-value" data-target-offset="${circumference - filled}"/>
       <defs>
-        <linearGradient id="gauge-grad-${label.replace(/\W/g, '')}" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#0d9488"/>
-          <stop offset="60%" stop-color="#06b6d4"/>
-          <stop offset="100%" stop-color="#22d3ee"/>
+        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="var(--gauge-start, #606D80)"/>
+          <stop offset="55%" stop-color="var(--gauge-mid, #1E2D4A)"/>
+          <stop offset="100%" stop-color="var(--gauge-end, #0A1A33)"/>
         </linearGradient>
       </defs>
       ${targetMarkup}
-      <text x="100" y="78" text-anchor="middle"
-            font-family="'JetBrains Mono', monospace" font-weight="700" font-size="34"
+      <text x="100" y="76" text-anchor="middle"
+            font-family="'Jost', sans-serif" font-weight="400" font-size="38"
+            style="font-variant-numeric: tabular-nums"
             fill="currentColor">${clamped ? clamped.toFixed(1) : '—'}</text>
-      <text x="100" y="99" text-anchor="middle" font-size="10.5" letter-spacing="1"
-            fill="rgb(100 116 139)" style="text-transform:uppercase">${label}</text>
+      <text x="100" y="100" text-anchor="middle" font-family="'Jost', sans-serif"
+            font-size="9.5" font-weight="500" letter-spacing="2"
+            fill="var(--dilute-ink, #606D80)" style="text-transform:uppercase">${label}</text>
     </svg>`;
 
-  // Animate the arc filling in after insertion.
   requestAnimationFrame(() => {
     const arc = container.querySelector('.band-arc-value');
     if (!arc) return;
-    arc.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(0.3, 0.6, 0.2, 1)';
+    arc.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1)';
     requestAnimationFrame(() => {
       arc.setAttribute('stroke-dashoffset', arc.dataset.targetOffset);
     });

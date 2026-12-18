@@ -9,159 +9,173 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tw-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/custom.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
-<body class="min-h-screen bg-slate-50 dark:bg-[#0A0D14] text-slate-900 dark:text-slate-100 antialiased font-sans transition-colors duration-300">
+<body class="min-h-screen bg-washi-200 dark:bg-ink-950 text-brand-700 dark:text-slate-100 antialiased transition-colors duration-300">
 
-  <div class="md:pl-64 min-h-screen flex flex-col">
+  <div class="md:pl-64 min-h-screen flex flex-col relative z-10">
     <header id="topbar"></header>
 
     <main class="flex-1 p-6 lg:p-10 w-full mx-auto max-w-7xl page-enter space-y-8">
 
       <!-- Greeting row -->
-      <div class="flex flex-wrap items-end justify-between gap-3">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-washi-400 dark:border-white/10">
         <div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">
+          <h2 class="font-display font-light text-3xl sm:text-4xl tracking-tight text-brand-700 dark:text-slate-50">
             <span id="greeting" class="skeleton inline-block min-w-[220px]">Welcome back</span>
           </h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" id="greeting-sub">BandUp, your premium IELTS preparation platform.</p>
+          <p class="text-sm text-washi-600 dark:text-slate-400 mt-1.5" id="greeting-sub">Your calibrated IELTS band estimate and study ledger.</p>
         </div>
-        <button id="goals-btn" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white/80 dark:bg-slate-800/50 backdrop-blur-md border border-slate-200 dark:border-slate-700/50 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm dark:shadow-lg text-slate-700 dark:text-slate-300">
-          <svg class="w-4 h-4 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        <button id="goals-btn" class="btn-washi !py-2.5 !px-4 !text-[11px]">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
           Set Goals
         </button>
       </div>
 
-      <!-- Top Big Cards -->
+      <!-- Top Row: Deep Indigo Band Estimate + Washi Study Streak -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Band Score Card -->
-        <div class="lg:col-span-2 relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-800/80 p-8 shadow-xl dark:shadow-2xl border border-slate-200 dark:border-slate-700/50 backdrop-blur-xl">
-          <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-400/10 dark:bg-cyan-500/20 rounded-full blur-[80px] pointer-events-none"></div>
-          <div class="absolute -right-10 bottom-0 w-64 h-64 bg-purple-400/10 dark:bg-purple-500/20 rounded-full blur-[80px] pointer-events-none"></div>
-          
+        <!-- Featured Deep Indigo Band Score Card -->
+        <div class="lg:col-span-2 card-indigo rounded-xl p-8">
+          <canvas id="dash-ink-bloom" class="absolute inset-0 w-full h-full opacity-30 pointer-events-none" aria-hidden="true"></canvas>
           <div class="flex flex-col sm:flex-row items-center justify-between gap-8 relative z-10">
             <div class="flex-1">
-              <h3 class="text-xl sm:text-2xl font-bold mb-2">Your Current Estimated<br/>Band Score</h3>
-              <p class="text-slate-500 dark:text-slate-400 text-sm max-w-sm mb-6 leading-relaxed">Your estimated IELTS preparation level based on your recent module accuracy and mock test performance.</p>
-              <button id="breakdown-btn" class="px-6 py-2 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-medium shadow-md shadow-brand-500/25 transition">
-                Show Breakdown
+              <span class="font-display text-[10px] tracking-[0.18em] uppercase text-slate-300/80">Weighted Estimate</span>
+              <h3 class="font-display font-light text-2xl sm:text-3xl text-white mt-2 mb-2.5 leading-snug">Current Estimated Band</h3>
+              <p class="text-slate-300/90 text-sm max-w-sm mb-6 leading-relaxed">Computed from your recent results across Reading, Listening, Writing, and Speaking using official 0.5-band rounding.</p>
+              <button id="breakdown-btn" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-md bg-white text-brand-700 hover:bg-washi-100 font-display text-xs font-medium tracking-[0.14em] uppercase transition-colors">
+                <span>View Breakdown &amp; Plan</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
               </button>
             </div>
-            <div class="shrink-0 scale-125 transform-origin-right">
-              <div id="gauge" class="skeleton w-[180px] h-[100px]"></div>
+            <div class="shrink-0 text-white" style="--gauge-start:#7D98BE;--gauge-mid:#B8CDE8;--gauge-end:#FFFFFF;--mist-track:rgba(255,255,255,0.16);--dilute-ink:rgba(226,232,240,0.75);--ink-target:#FFFFFF;">
+              <div id="gauge" class="skeleton w-[190px] h-[108px]"></div>
             </div>
           </div>
         </div>
 
-        <!-- Streak Card -->
-        <div class="relative overflow-hidden rounded-[2rem] bg-white/80 dark:bg-slate-900/80 p-8 shadow-xl dark:shadow-2xl border border-slate-200 dark:border-slate-700/50 backdrop-blur-xl flex flex-col justify-between">
-          <div class="absolute inset-0 bg-gradient-to-b from-transparent to-cyan-100/50 dark:to-cyan-900/20 pointer-events-none"></div>
-          <h3 class="text-lg font-medium text-slate-700 dark:text-slate-300">Daily Study Streak</h3>
-          
-          <div class="flex-1 flex flex-col items-center justify-center py-6 relative z-10">
-            <!-- 3D Flame Simulation via CSS Drop Shadows -->
-            <div class="relative w-24 h-24 mb-4">
-              <div class="absolute inset-0 bg-gradient-to-t from-cyan-400 via-blue-500 to-purple-500 rounded-full blur-xl opacity-30 dark:opacity-50 animate-pulse"></div>
-              <svg viewBox="0 0 24 24" fill="url(#flameGrad)" class="w-full h-full relative z-10 drop-shadow-xl dark:drop-shadow-2xl">
-                <defs>
-                  <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
-                    <stop offset="0%" stop-color="#38bdf8"/>
-                    <stop offset="50%" stop-color="#818cf8"/>
-                    <stop offset="100%" stop-color="#4ade80"/>
-                  </linearGradient>
-                </defs>
-                <path d="M12 2C12 2 8 6 8 10C8 11.8 8.8 13.5 10 14.5C10 14.5 9 13.5 9 12C9 12 5 14.5 5 18C5 21.3 7.7 24 11 24H13C16.3 24 19 21.3 19 18C19 13 12 2 12 2Z"/>
+        <!-- Calm Washi Streak Card -->
+        <div class="card p-7 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="meta-label">Daily Practice</span>
+            <span class="font-mono text-[11px] text-washi-600 dark:text-slate-400">Continuity</span>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center py-6">
+            <div class="w-16 h-16 mb-4 rounded-full border border-washi-400 dark:border-white/15 grid place-items-center text-brand-700 dark:text-slate-100">
+              <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="24" cy="24" r="18" opacity="0.28"/>
+                <circle cx="24" cy="24" r="12" opacity="0.58"/>
+                <circle cx="24" cy="24" r="5" fill="currentColor" stroke="none"/>
               </svg>
             </div>
-            
-            <p class="font-display font-bold text-4xl tracking-tight text-slate-900 dark:text-white mb-1" id="stat-streak"><span class="skeleton inline-block w-16">&nbsp;</span></p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest font-semibold" id="stat-countdown">Streak Progress</p>
+            <p class="font-display font-light text-4xl tracking-tight text-brand-700 dark:text-white mb-1 tabular-nums" id="stat-streak"><span class="skeleton inline-block w-16">&nbsp;</span></p>
+            <p class="meta-label" id="stat-countdown">Active Streak</p>
             <div class="hidden" id="stat-countdown-sub"></div>
           </div>
-          
-          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-2">
-            <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 w-3/4 rounded-full"></div>
+
+          <div class="w-full h-1 bg-washi-400/70 dark:bg-white/10 rounded-full overflow-hidden">
+            <div class="h-full bg-brand-700 dark:bg-slate-200 w-3/4 rounded-full"></div>
           </div>
         </div>
       </div>
 
       <!-- Practice Modules Section -->
       <div id="practice-modules-section">
-        <h3 class="font-display text-xl font-semibold mb-4 text-slate-800 dark:text-slate-200">Practice Modules</h3>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-normal text-xl text-brand-700 dark:text-slate-100">Practice Modules</h3>
+          <span class="meta-label">4 Papers</span>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <!-- Reading -->
-          <div class="glow-card-cyan group rounded-3xl bg-white/60 dark:bg-slate-800/40 p-6 border border-slate-200 dark:border-slate-700/50 relative overflow-hidden backdrop-blur-md shadow-sm dark:shadow-none">
-            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 dark:from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-            <div class="flex justify-between items-start mb-6">
-              <h4 class="text-lg font-medium text-slate-800 dark:text-slate-100">Reading</h4>
-              <span class="p-2 rounded-xl bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg></span>
+          <div class="card glow-card-cyan p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start mb-5">
+              <div>
+                <span class="meta-label">Paper 01</span>
+                <h4 class="font-display font-normal text-xl text-brand-700 dark:text-slate-100 mt-1">Reading</h4>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-washi-400 dark:border-white/15 grid place-items-center text-brand-700 dark:text-slate-200">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </span>
             </div>
-            <p class="font-display text-3xl font-bold mb-4 text-slate-900 dark:text-white module-acc" data-module="reading">-.-</p>
-            <div class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full mb-6 overflow-hidden"><div class="h-full bg-cyan-500 dark:bg-cyan-400 rounded-full transition-all duration-1000" style="width: 85%"></div></div>
-            <a href="/pages/reading.html" class="block w-full py-2.5 rounded-full bg-slate-100 dark:bg-brand-600 text-brand-700 dark:text-white hover:bg-brand-50 dark:hover:bg-brand-500 text-center text-sm font-semibold transition">Start Practice</a>
+            <p class="font-display font-light text-3xl mb-3 text-brand-700 dark:text-white tabular-nums module-acc" data-module="reading">-.-</p>
+            <div class="w-full h-1 bg-washi-400/70 dark:bg-white/10 rounded-full mb-6 overflow-hidden"><div class="h-full bg-brand-700 dark:bg-slate-200 rounded-full transition-all duration-1000" style="width: 0%"></div></div>
+            <a href="/pages/reading.html" class="btn-washi w-full !py-2 !text-[11px]">Start Practice</a>
           </div>
           <!-- Listening -->
-          <div class="glow-card-blue group rounded-3xl bg-white/60 dark:bg-slate-800/40 p-6 border border-slate-200 dark:border-slate-700/50 relative overflow-hidden backdrop-blur-md shadow-sm dark:shadow-none">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 dark:from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-            <div class="flex justify-between items-start mb-6">
-              <h4 class="text-lg font-medium text-slate-800 dark:text-slate-100">Listening</h4>
-              <span class="p-2 rounded-xl bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 18v-6a9 9 0 0118 0v6M21 19a2 2 0 01-2 2h-1v-5h3v3zM3 19a2 2 0 002 2h1v-5H3v3z"></path></svg></span>
+          <div class="card glow-card-blue p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start mb-5">
+              <div>
+                <span class="meta-label">Paper 02</span>
+                <h4 class="font-display font-normal text-xl text-brand-700 dark:text-slate-100 mt-1">Listening</h4>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-washi-400 dark:border-white/15 grid place-items-center text-brand-700 dark:text-slate-200">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0118 0v6M21 19a2 2 0 01-2 2h-1v-5h3v3zM3 19a2 2 0 002 2h1v-5H3v3z"/></svg>
+              </span>
             </div>
-            <p class="font-display text-3xl font-bold mb-4 text-slate-900 dark:text-white module-acc" data-module="listening">-.-</p>
-            <div class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full mb-6 overflow-hidden"><div class="h-full bg-blue-500 dark:bg-blue-400 rounded-full transition-all duration-1000" style="width: 90%"></div></div>
-            <a href="/pages/listening.html" class="block w-full py-2.5 rounded-full bg-slate-100 dark:bg-brand-600 text-brand-700 dark:text-white hover:bg-brand-50 dark:hover:bg-brand-500 text-center text-sm font-semibold transition">Start Practice</a>
+            <p class="font-display font-light text-3xl mb-3 text-brand-700 dark:text-white tabular-nums module-acc" data-module="listening">-.-</p>
+            <div class="w-full h-1 bg-washi-400/70 dark:bg-white/10 rounded-full mb-6 overflow-hidden"><div class="h-full bg-brand-700 dark:bg-slate-200 rounded-full transition-all duration-1000" style="width: 0%"></div></div>
+            <a href="/pages/listening.html" class="btn-washi w-full !py-2 !text-[11px]">Start Practice</a>
           </div>
           <!-- Writing -->
-          <div class="glow-card-purple group rounded-3xl bg-white/60 dark:bg-slate-800/40 p-6 border border-slate-200 dark:border-slate-700/50 relative overflow-hidden backdrop-blur-md shadow-sm dark:shadow-none">
-            <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 dark:from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-            <div class="flex justify-between items-start mb-6">
-              <h4 class="text-lg font-medium text-slate-800 dark:text-slate-100">Writing</h4>
-              <span class="p-2 rounded-xl bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></span>
+          <div class="card glow-card-purple p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start mb-5">
+              <div>
+                <span class="meta-label">Paper 03</span>
+                <h4 class="font-display font-normal text-xl text-brand-700 dark:text-slate-100 mt-1">Writing</h4>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-washi-400 dark:border-white/15 grid place-items-center text-brand-700 dark:text-slate-200">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </span>
             </div>
-            <p class="font-display text-3xl font-bold mb-4 text-slate-900 dark:text-white module-acc" data-module="writing">-.-</p>
-            <div class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full mb-6 overflow-hidden"><div class="h-full bg-purple-500 dark:bg-purple-400 rounded-full transition-all duration-1000" style="width: 70%"></div></div>
-            <a href="/pages/writing.html" class="block w-full py-2.5 rounded-full bg-slate-100 dark:bg-brand-600 text-brand-700 dark:text-white hover:bg-brand-50 dark:hover:bg-brand-500 text-center text-sm font-semibold transition">Start Practice</a>
+            <p class="font-display font-light text-3xl mb-3 text-brand-700 dark:text-white tabular-nums module-acc" data-module="writing">-.-</p>
+            <div class="w-full h-1 bg-washi-400/70 dark:bg-white/10 rounded-full mb-6 overflow-hidden"><div class="h-full bg-brand-700 dark:bg-slate-200 rounded-full transition-all duration-1000" style="width: 0%"></div></div>
+            <a href="/pages/writing.html" class="btn-washi w-full !py-2 !text-[11px]">Start Practice</a>
           </div>
           <!-- Speaking -->
-          <div class="glow-card-green group rounded-3xl bg-white/60 dark:bg-slate-800/40 p-6 border border-slate-200 dark:border-slate-700/50 relative overflow-hidden backdrop-blur-md shadow-sm dark:shadow-none">
-            <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 dark:from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-            <div class="flex justify-between items-start mb-6">
-              <h4 class="text-lg font-medium text-slate-800 dark:text-slate-100">Speaking</h4>
-              <span class="p-2 rounded-xl bg-green-100 dark:bg-green-500/20 text-green-600 dark:text-green-400"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg></span>
+          <div class="card glow-card-green p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start mb-5">
+              <div>
+                <span class="meta-label">Paper 04</span>
+                <h4 class="font-display font-normal text-xl text-brand-700 dark:text-slate-100 mt-1">Speaking</h4>
+              </div>
+              <span class="w-9 h-9 rounded-full border border-washi-400 dark:border-white/15 grid place-items-center text-brand-700 dark:text-slate-200">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+              </span>
             </div>
-            <p class="font-display text-3xl font-bold mb-4 text-slate-900 dark:text-white module-acc" data-module="speaking">-.-</p>
-            <div class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full mb-6 overflow-hidden"><div class="h-full bg-green-500 dark:bg-green-400 rounded-full transition-all duration-1000" style="width: 78%"></div></div>
-            <a href="/pages/speaking.html" class="block w-full py-2.5 rounded-full bg-slate-100 dark:bg-brand-600 text-brand-700 dark:text-white hover:bg-brand-50 dark:hover:bg-brand-500 text-center text-sm font-semibold transition">Start Practice</a>
+            <p class="font-display font-light text-3xl mb-3 text-brand-700 dark:text-white tabular-nums module-acc" data-module="speaking">-.-</p>
+            <div class="w-full h-1 bg-washi-400/70 dark:bg-white/10 rounded-full mb-6 overflow-hidden"><div class="h-full bg-brand-700 dark:bg-slate-200 rounded-full transition-all duration-1000" style="width: 0%"></div></div>
+            <a href="/pages/speaking.html" class="btn-washi w-full !py-2 !text-[11px]">Start Practice</a>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Layout -->
+      <!-- Bottom Layout: Study Flow Chart + Recent Activity -->
       <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <!-- Performance Graph -->
-        <div class="xl:col-span-2 rounded-[2rem] bg-white/80 dark:bg-slate-900/50 p-6 sm:p-8 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md shadow-xl dark:shadow-none">
-          <div class="flex justify-between items-center mb-6">
-            <h3 class="font-display font-semibold text-xl text-slate-900 dark:text-white">Performance Overview</h3>
-            <div id="stat-week" class="text-sm px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-cyan-600 dark:text-cyan-400 font-mono"></div>
+        <div class="xl:col-span-2 card p-6 sm:p-8">
+          <div class="flex justify-between items-center mb-6 pb-4 border-b border-washi-400 dark:border-white/10">
+            <h3 class="font-display font-normal text-xl text-brand-700 dark:text-slate-100">Weekly Study Flow</h3>
+            <div id="stat-week" class="text-xs px-3 py-1 rounded border border-washi-400 dark:border-white/15 text-brand-700 dark:text-slate-200 font-mono"></div>
           </div>
           <div class="h-[280px] w-full"><canvas id="chart-week"></canvas></div>
         </div>
-        
-        <!-- Recent Activity -->
-        <div class="rounded-[2rem] bg-white/80 dark:bg-slate-900/50 p-6 sm:p-8 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md flex flex-col shadow-xl dark:shadow-none">
-          <h3 class="font-display font-semibold text-xl mb-6 text-slate-900 dark:text-white">Recent Activity</h3>
-          <div class="flex-1 overflow-y-auto pr-2 space-y-4" id="activity-list">
-            <!-- Skeleton items -->
-            <div class="flex gap-4 items-center animate-pulse"><div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800"></div><div class="flex-1"><div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4 mb-2"></div><div class="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div></div></div>
-            <div class="flex gap-4 items-center animate-pulse"><div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800"></div><div class="flex-1"><div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-2/3 mb-2"></div><div class="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/3"></div></div></div>
+
+        <div class="card p-6 sm:p-8 flex flex-col">
+          <div class="flex justify-between items-center mb-5 pb-4 border-b border-washi-400 dark:border-white/10">
+            <h3 class="font-display font-normal text-xl text-brand-700 dark:text-slate-100">Recent Activity</h3>
+            <span class="meta-label">Ledger</span>
+          </div>
+          <div class="flex-1 overflow-y-auto pr-1 space-y-2.5" id="activity-list">
+            <div class="flex gap-3 items-center animate-pulse"><div class="w-9 h-9 rounded-full bg-washi-400/60 dark:bg-white/10"></div><div class="flex-1"><div class="h-3.5 bg-washi-400/60 dark:bg-white/10 rounded w-3/4 mb-2"></div><div class="h-3 bg-washi-400/60 dark:bg-white/10 rounded w-1/2"></div></div></div>
+            <div class="flex gap-3 items-center animate-pulse"><div class="w-9 h-9 rounded-full bg-washi-400/60 dark:bg-white/10"></div><div class="flex-1"><div class="h-3.5 bg-washi-400/60 dark:bg-white/10 rounded w-2/3 mb-2"></div><div class="h-3 bg-washi-400/60 dark:bg-white/10 rounded w-1/3"></div></div></div>
           </div>
         </div>
       </div>
-      
-      <!-- Hide unused old chart elements -->
+
+      <!-- Hidden compatibility canvas hooks -->
       <div class="hidden"><canvas id="chart-modules"></canvas></div>
       <div class="hidden" id="modules-empty"></div>
 
@@ -170,20 +184,20 @@
 
   <!-- Goals modal -->
   <div id="goals-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="goals-title">
-    <div class="card w-full max-w-sm p-6 m-4 bg-white dark:bg-slate-900">
-      <h3 id="goals-title" class="font-display font-bold text-lg mb-4 text-slate-900 dark:text-white">Your IELTS goals</h3>
+    <div class="card w-full max-w-sm p-7 m-4 bg-[#FAF9F6] dark:bg-ink-900">
+      <h3 id="goals-title" class="font-display font-normal text-xl mb-5 text-brand-700 dark:text-slate-100">Your IELTS Goals</h3>
       <form id="goals-form" class="space-y-4">
         <div>
-          <label for="target-band" class="block text-sm font-medium mb-1.5 text-slate-700 dark:text-slate-300">Target band</label>
-          <select id="target-band" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"></select>
+          <label for="target-band" class="block meta-label mb-1.5">Target Band</label>
+          <select id="target-band" class="input-ink"></select>
         </div>
         <div>
-          <label for="exam-date" class="block text-sm font-medium mb-1.5 text-slate-700 dark:text-slate-300">Exam date</label>
-          <input id="exam-date" type="date" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30">
+          <label for="exam-date" class="block meta-label mb-1.5">Exam Date</label>
+          <input id="exam-date" type="date" class="input-ink">
         </div>
-        <div class="flex gap-2 pt-1">
-          <button type="button" id="goals-cancel" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Cancel</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">Save goals</button>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" id="goals-cancel" class="btn-washi flex-1 !py-2.5 !text-[11px]">Cancel</button>
+          <button type="submit" class="btn-ink flex-1 !py-2.5 !text-[11px]">Save Goals</button>
         </div>
       </form>
     </div>
@@ -191,65 +205,52 @@
 
   <!-- Breakdown modal -->
   <div id="breakdown-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="breakdown-title">
-    <div class="card w-full max-w-2xl p-6 sm:p-8 m-4 max-h-[92vh] overflow-y-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl rounded-3xl transition-all">
-      <div class="flex items-start justify-between gap-4 mb-4">
+    <div class="card w-full max-w-2xl p-6 sm:p-8 m-4 max-h-[92vh] overflow-y-auto bg-[#FAF9F6] dark:bg-ink-900">
+      <div class="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-washi-400 dark:border-white/10">
         <div>
-          <h3 id="breakdown-title" class="font-display font-bold text-2xl text-slate-900 dark:text-white tracking-tight">Band Score & Action Plan</h3>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Your overall band score breakdown and module-by-module AI guidance.</p>
+          <h3 id="breakdown-title" class="font-display font-normal text-2xl text-brand-700 dark:text-slate-100">Band Breakdown &amp; Action Plan</h3>
+          <p class="text-xs sm:text-sm text-washi-600 dark:text-slate-400 mt-1">Server-aggregated module bands and targeted examiner guidance.</p>
         </div>
-        <button type="button" id="breakdown-close-top" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Close modal">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button type="button" id="breakdown-close-top" class="p-2 rounded-md text-washi-600 hover:text-brand-700 dark:text-slate-400 dark:hover:text-white transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      
-      <!-- Module Breakdown Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5" id="breakdown-list">
-        <!-- Rendered via JS -->
-      </div>
-      
-      <!-- Overall Band Score Banner -->
-      <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 flex justify-between items-center mb-6">
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5" id="breakdown-list"></div>
+
+      <div class="p-4 rounded-lg bg-washi-100 dark:bg-ink-950/70 border border-washi-400 dark:border-white/10 flex justify-between items-center mb-6">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Current Overall Band</span>
-          <p class="text-xs text-slate-400 dark:text-slate-500">Average of attempted modules (rounded to 0.5)</p>
+          <span class="meta-label">Current Overall Band</span>
+          <p class="text-xs text-washi-600 dark:text-slate-400 mt-0.5">Average of attempted modules (0.5-band rounded)</p>
         </div>
-        <span class="font-display font-extrabold text-3xl text-brand-600 dark:text-brand-400 tracking-tight" id="breakdown-total">-.-</span>
+        <span class="font-display font-normal text-3xl text-brand-700 dark:text-white tabular-nums" id="breakdown-total">-.-</span>
       </div>
 
-      <!-- AI Action Plan Box -->
-      <div id="ai-action-plan-container" class="mb-6 rounded-2xl bg-gradient-to-br from-brand-50/50 via-slate-50 to-cyan-50/30 dark:from-brand-950/20 dark:via-slate-900 dark:to-cyan-950/20 border border-brand-200/70 dark:border-brand-800/40 p-4 sm:p-5 shadow-xs hidden">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-3 border-b border-brand-100/70 dark:border-brand-900/40">
-          <div class="flex items-center gap-2.5 text-brand-700 dark:text-brand-400">
-            <div class="w-7 h-7 rounded-lg bg-brand-100 dark:bg-brand-900/50 flex items-center justify-center text-brand-600 dark:text-brand-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            </div>
-            <div>
-              <span class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">AI Personalized Action Plan</span>
-              <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-semibold rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">Targeted Feedback</span>
-            </div>
+      <div id="ai-action-plan-container" class="mb-6 rounded-lg bg-white/70 dark:bg-ink-950/50 border border-washi-400 dark:border-white/10 p-4 sm:p-5 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-3 border-b border-washi-400 dark:border-white/10">
+          <div>
+            <span class="font-display font-medium text-base text-brand-700 dark:text-slate-100">AI Personalized Action Plan</span>
+            <span class="hidden sm:inline-block ml-2 meta-label">· Targeted Guidance</span>
           </div>
-          <button type="button" id="ai-action-plan-refresh" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 transition shadow-xs" title="Regenerate action plan">
-            <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <button type="button" id="ai-action-plan-refresh" class="btn-washi !py-1.5 !px-3 !text-[10px]" title="Regenerate action plan">
+            <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             Refresh
           </button>
         </div>
 
-        <!-- Module Filter Tabs -->
-        <div id="ai-action-plan-tabs" class="flex flex-wrap gap-1.5 mb-4 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 text-xs font-medium">
-          <button type="button" class="action-tab-btn active px-3 py-1.5 rounded-lg font-semibold bg-brand-600 text-white shadow-xs transition" data-tab="all">All</button>
-          <button type="button" class="action-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="overall">🎯 Overall</button>
-          <button type="button" class="action-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="reading">📖 Reading</button>
-          <button type="button" class="action-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="listening">🎧 Listening</button>
-          <button type="button" class="action-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="writing">✍️ Writing</button>
-          <button type="button" class="action-tab-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="speaking">🗣️ Speaking</button>
+        <div id="ai-action-plan-tabs" class="flex flex-wrap gap-1.5 mb-4 p-1 rounded-md bg-washi-200/80 dark:bg-ink-950 text-xs font-medium">
+          <button type="button" class="action-tab-btn active px-3 py-1.5 rounded font-medium bg-brand-600 text-white transition" data-tab="all">All</button>
+          <button type="button" class="action-tab-btn px-3 py-1.5 rounded text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-white transition" data-tab="overall">Overall</button>
+          <button type="button" class="action-tab-btn px-3 py-1.5 rounded text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-white transition" data-tab="reading">Reading</button>
+          <button type="button" class="action-tab-btn px-3 py-1.5 rounded text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-white transition" data-tab="listening">Listening</button>
+          <button type="button" class="action-tab-btn px-3 py-1.5 rounded text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-white transition" data-tab="writing">Writing</button>
+          <button type="button" class="action-tab-btn px-3 py-1.5 rounded text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-white transition" data-tab="speaking">Speaking</button>
         </div>
 
-        <div id="ai-action-plan-content" class="space-y-3">
-          <!-- Streamed & parsed cards -->
-        </div>
+        <div id="ai-action-plan-content" class="space-y-3"></div>
       </div>
 
-      <button type="button" id="breakdown-close" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold transition">Close</button>
+      <button type="button" id="breakdown-close" class="btn-washi w-full !py-2.5 !text-[11px]">Close</button>
     </div>
   </div>
 

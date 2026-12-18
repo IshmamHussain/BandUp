@@ -3,6 +3,9 @@ import { initShell } from '../shell.js';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
 import { renderGauge } from '../gauge.js';
+import { initSuminagashi } from '../suminagashi.js';
+
+initSuminagashi(document.getElementById('dash-ink-bloom'), { variant: 'bloom', interactive: false });
 
 const el = (id) => document.getElementById(id);
 
@@ -260,8 +263,9 @@ if (el('breakdown-btn') && breakdownModal) {
 }
 
 // ---------- Charts ----------
-Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-Chart.defaults.color = '#94a3b8';
+const isDark = document.documentElement.classList.contains('dark');
+Chart.defaults.font.family = "'Source Sans 3', system-ui, sans-serif";
+Chart.defaults.color = isDark ? '#97A6BC' : '#606D80';
 
 new Chart(el('chart-week'), {
   type: 'line',
@@ -271,21 +275,21 @@ new Chart(el('chart-week'), {
     datasets: [{
       label: 'Study Minutes',
       data: data.weeklyStudy.map((d) => d.minutes),
-      borderColor: '#06b6d4', // Cyan
+      borderColor: isDark ? '#DCE7F7' : '#0A1A33',
       backgroundColor: (ctx) => {
-        const gradient = ctx.chart.ctx.createLinearGradient(0, 0, 0, 300);
-        gradient.addColorStop(0, 'rgba(6, 182, 212, 0.4)'); // Cyan 500
-        gradient.addColorStop(1, 'rgba(168, 85, 247, 0.0)'); // Purple 500
+        const gradient = ctx.chart.ctx.createLinearGradient(0, 0, 0, 280);
+        gradient.addColorStop(0, isDark ? 'rgba(155, 187, 227, 0.24)' : 'rgba(10, 26, 51, 0.16)');
+        gradient.addColorStop(1, 'rgba(10, 26, 51, 0.0)');
         return gradient;
       },
-      borderWidth: 3,
-      tension: 0.4,
+      borderWidth: 2,
+      tension: 0.35,
       fill: true,
-      pointBackgroundColor: '#0f172a',
-      pointBorderColor: '#06b6d4',
-      pointBorderWidth: 2,
-      pointRadius: 4,
-      pointHoverRadius: 6
+      pointBackgroundColor: isDark ? '#060D1A' : '#FAF9F6',
+      pointBorderColor: isDark ? '#DCE7F7' : '#0A1A33',
+      pointBorderWidth: 1.8,
+      pointRadius: 3.5,
+      pointHoverRadius: 5.5
     }],
   },
   options: {
@@ -294,10 +298,10 @@ new Chart(el('chart-week'), {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: 'rgba(15, 23, 42, 0.9)',
-        titleColor: '#fff',
-        bodyColor: '#cbd5e1',
-        borderColor: 'rgba(51, 65, 85, 0.5)',
+        backgroundColor: '#0A1A33',
+        titleColor: '#F6F7F9',
+        bodyColor: '#CBD5E5',
+        borderColor: 'rgba(220, 231, 247, 0.16)',
         borderWidth: 1,
         padding: 10,
         callbacks: { label: (item) => ` ${item.raw} minutes` } 
@@ -305,7 +309,7 @@ new Chart(el('chart-week'), {
     },
     scales: {
       x: { grid: { display: false, drawBorder: false } },
-      y: { beginAtZero: true, grid: { color: 'rgba(51, 65, 85, 0.3)', drawBorder: false }, ticks: { precision: 0 } },
+      y: { beginAtZero: true, grid: { color: isDark ? 'rgba(174, 182, 194, 0.12)' : 'rgba(174, 182, 194, 0.35)', drawBorder: false }, ticks: { precision: 0 } },
     },
   },
 });
@@ -321,10 +325,10 @@ if (data.recentActivity.length === 0) {
     </div>`;
 } else {
   const icons = {
-    reading: { bg: 'bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>' },
-    writing: { bg: 'bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>' },
-    speaking: { bg: 'bg-green-100 dark:bg-green-500/20 text-green-600 dark:text-green-400', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>' },
-    listening: { bg: 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0118 0v6M21 19a2 2 0 01-2 2h-1v-5h3v3zM3 19a2 2 0 002 2h1v-5H3v3z"/>' },
+    reading: { bg: 'border border-washi-400 dark:border-white/15 text-brand-700 dark:text-slate-200', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>' },
+    writing: { bg: 'border border-washi-400 dark:border-white/15 text-brand-700 dark:text-slate-200', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>' },
+    speaking: { bg: 'border border-washi-400 dark:border-white/15 text-brand-700 dark:text-slate-200', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>' },
+    listening: { bg: 'border border-washi-400 dark:border-white/15 text-brand-700 dark:text-slate-200', path: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0118 0v6M21 19a2 2 0 01-2 2h-1v-5h3v3zM3 19a2 2 0 002 2h1v-5H3v3z"/>' },
   };
   activityList.innerHTML = data.recentActivity.map((item) => {
     const icon = icons[item.type] || icons.reading;
