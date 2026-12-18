@@ -108,9 +108,9 @@
       <!-- Gentle legibility veil on the left reading margin -->
       <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-[#F3F2EE]/92 via-[#F3F2EE]/55 to-transparent dark:from-[#060D1A]/94 dark:via-[#060D1A]/62 dark:to-transparent"></div>
 
-      <div class="relative z-10 flex-1 grid xl:grid-cols-[1fr_104px]">
+      <div class="relative z-10 flex-1 flex flex-col">
         <!-- Hero Copy + Bottom 4 Module Cards -->
-        <div class="flex flex-col justify-between px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 lg:pt-24 pb-8 sm:pb-10">
+        <div class="flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 lg:pt-24 pb-8 sm:pb-10">
           <!-- Opening Typography & Primary Actions -->
           <div class="max-w-xl pointer-events-none">
             <h1 class="font-display font-light text-5xl sm:text-6xl lg:text-[4.65rem] leading-[1.06] tracking-[-0.025em] text-brand-700 dark:text-slate-50">
@@ -198,29 +198,6 @@
             </a>
           </div>
         </div>
-
-        <!-- Right-Edge Quiet Telemetry Margin (Desktop xl+) -->
-        <aside class="hidden xl:flex flex-col justify-end gap-7 px-5 py-10 border-l border-washi-400/80 dark:border-white/10 bg-[#F7F6F2]/60 dark:bg-[#081222]/50 backdrop-blur-sm">
-          <div>
-            <p class="font-display text-[9.5px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Criteria</p>
-            <p class="font-mono text-xs text-brand-700 dark:text-slate-200 mt-1">4 Official</p>
-          </div>
-          <div>
-            <p class="font-display text-[9.5px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Bank</p>
-            <p class="font-mono text-xs text-brand-700 dark:text-slate-200 mt-1">305 Qs</p>
-          </div>
-          <div>
-            <p class="font-display text-[9.5px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Current</p>
-            <div class="mt-2 w-10 h-10 rounded-full border border-washi-400 dark:border-white/20 grid place-items-center">
-              <span id="flow-needle" class="block w-0.5 h-3.5 bg-brand-700 dark:bg-slate-200 origin-bottom -translate-y-1.5 transition-transform duration-300" style="transform: translateY(-4px) rotate(32deg);"></span>
-            </div>
-            <p id="flow-vel" class="font-mono text-[11px] text-washi-600 dark:text-slate-400 mt-1.5">0.40</p>
-          </div>
-          <div>
-            <p class="font-display text-[9.5px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Cost</p>
-            <p class="font-mono text-xs text-brand-700 dark:text-slate-200 mt-1">Free</p>
-          </div>
-        </aside>
       </div>
     </section>
 
@@ -417,18 +394,9 @@
     initThemeToggles();
 
     // Live Suminagashi fluid ink basins
-    const needle = document.getElementById('flow-needle');
-    const velLabel = document.getElementById('flow-vel');
     initSuminagashi(document.getElementById('suminagashi-hero'), {
       variant: 'hero',
       interactive: true,
-      onFlowChange({ velocity }) {
-        if (velLabel) velLabel.textContent = velocity;
-        if (needle) {
-          const deg = Math.min(140, Math.max(-40, Number(velocity) * 28 - 10));
-          needle.style.transform = `translateY(-4px) rotate(${deg}deg)`;
-        }
-      },
     });
     initSuminagashi(document.getElementById('card-indigo-ink'), { variant: 'bloom', interactive: false });
 
