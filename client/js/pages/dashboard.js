@@ -1,11 +1,8 @@
 // Dashboard page logic.
-import { initShell } from '../shell.js';
+import { initShell } from '../shell.js?v=3';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
 import { renderGauge } from '../gauge.js';
-import { initSuminagashi } from '../suminagashi.js';
-
-initSuminagashi(document.getElementById('dash-ink-bloom'), { variant: 'bloom', interactive: false });
 
 const el = (id) => document.getElementById(id);
 

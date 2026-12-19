@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { apiRouter } from './routes/index.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import { env } from './config/env.js';
 
 import compression from 'compression';
 
@@ -32,16 +33,21 @@ app.use((req, res, next) => {
 
 // The frontend is plain HTML/CSS/JS served by this same Express server,
 // so cookies are first-party and no CORS configuration is needed.
-// Static assets carry smart Cache-Control headers so browsers and any upstream
-// CDN reuse CSS/JS/media instantly while HTML always revalidates on deploy.
+// Static asset caching:
+// - Media/fonts (WebP plates, icons, audio): long browser/CDN cache (1 day + SWR)
+// - HTML, CSS, JS (unhashed filenames): ETag revalidation (`no-cache`) in prod so
+//   every deploy takes effect immediately without serving stale styles/scripts,
+//   and `no-store` in local dev for instant testing.
 app.use(express.static(path.join(__dirname, '../../client'), {
   etag: true,
   lastModified: true,
   setHeaders(res, filePath) {
-    if (filePath.endsWith('.html')) {
-      res.setHeader('Cache-Control', 'no-cache');
-    } else if (/\.(css|js|png|jpg|jpeg|webp|svg|ico|woff2?|mp3|wav)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+    if (/\.(png|jpg|jpeg|webp|svg|ico|woff2?|mp3|wav)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    } else if (!env.isProduction) {
+      res.setHeader('Cache-Control', 'no-store');
+    } else {
+      res.setHeader('Cache-Control', 'public, no-cache');
     }
   },
 }));

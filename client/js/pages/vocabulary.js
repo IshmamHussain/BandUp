@@ -1,5 +1,5 @@
 // Vocabulary: flashcard deck + quiz mode.
-import { initShell } from '../shell.js';
+import { initShell } from '../shell.js?v=3';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
 

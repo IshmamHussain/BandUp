@@ -9,15 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/custom.css">
-  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/custom.css?v=3">
+  <link rel="stylesheet" href="/css/tailwind.css?v=3">
 </head>
 <body class="min-h-screen bg-washi-200 dark:bg-ink-950 text-brand-700 dark:text-slate-100 antialiased">
 
   <main class="min-h-screen grid lg:grid-cols-12 relative z-10">
     <!-- Left: Serene Suminagashi Ink Basin Panel -->
     <div class="hidden lg:flex lg:col-span-7 relative flex-col justify-between overflow-hidden border-r border-washi-400 dark:border-white/10 p-12 select-none">
-      <canvas id="register-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true"></canvas>
+      <div class="absolute inset-0 suminagashi-auth-bg pointer-events-none z-0" aria-hidden="true"></div>
       <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#F3F2EE]/75 via-[#F3F2EE]/35 to-[#F3F2EE]/85 dark:from-[#060D1A]/80 dark:via-[#060D1A]/40 dark:to-[#060D1A]/90"></div>
 
       <a href="/" class="relative z-10 inline-flex items-center gap-3 w-fit">
@@ -73,8 +73,22 @@
             </div>
             <div class="space-y-1.5">
               <label for="password" class="block meta-label">Password</label>
-              <input id="password" name="password" type="password" required autocomplete="new-password"
-                class="input-ink" placeholder="At least 8 characters">
+              <div class="relative">
+                <input id="password" name="password" type="password" required autocomplete="new-password"
+                  class="input-ink pr-11" placeholder="At least 8 characters">
+                <button type="button" id="toggle-password"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-washi-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-slate-100 transition"
+                  aria-label="Show password" aria-pressed="false" title="Show password">
+                  <svg id="eye-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg id="eye-off-icon" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </button>
+              </div>
               <ul class="flex flex-wrap gap-4 pt-1.5 text-xs text-washi-600 dark:text-slate-400">
                 <li id="req-length" class="flex items-center gap-1.5"><span class="req-dot inline-block w-1.5 h-1.5 rounded-full bg-washi-400 dark:bg-slate-600"></span>8+ characters</li>
                 <li id="req-letter" class="flex items-center gap-1.5"><span class="req-dot inline-block w-1.5 h-1.5 rounded-full bg-washi-400 dark:bg-slate-600"></span>a letter</li>
@@ -109,11 +123,9 @@
 
   <script type="module">
     import { api } from '/js/api.js';
-    import { initThemeToggles } from '/js/theme.js';
-    import { initSuminagashi } from '/js/suminagashi.js';
+    import { initThemeToggles } from '/js/theme.js?v=3';
 
     initThemeToggles();
-    initSuminagashi(document.getElementById('register-canvas'), { variant: 'auth' });
 
     api.logout().catch(() => {});
 
@@ -122,6 +134,22 @@
     const successEl = document.getElementById('form-success');
     const submitBtn = document.getElementById('submit-btn');
     const password = document.getElementById('password');
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const eyeIcon = document.getElementById('eye-icon');
+    const eyeOffIcon = document.getElementById('eye-off-icon');
+
+    if (togglePasswordBtn && password) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const showing = password.type === 'password';
+        password.type = showing ? 'text' : 'password';
+        eyeIcon.classList.toggle('hidden', showing);
+        eyeOffIcon.classList.toggle('hidden', !showing);
+        togglePasswordBtn.setAttribute('aria-pressed', String(showing));
+        const label = showing ? 'Hide password' : 'Show password';
+        togglePasswordBtn.setAttribute('aria-label', label);
+        togglePasswordBtn.title = label;
+      });
+    }
 
     const checks = [
       { el: document.getElementById('req-length'), test: (v) => v.length >= 8 },

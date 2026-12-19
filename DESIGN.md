@@ -19,7 +19,7 @@ Defined in `client/js/tw-config.js` and `client/css/custom.css`:
 | **Dilute Ink** | `#606D80` (`--dilute-ink`) | `#97A6BC` | Body copy, metadata labels (≥ 4.5:1 contrast) |
 | **Feathered Gray** | `#AEB6C2` (`--feathered-gray`) | `#5B6D87` | Placeholders, muted icons, inactive indicators |
 | **Mist Hairline** | `#DDE2E8` (`--mist`) | `rgba(174, 182, 194, 0.16)` | 1px dividers, card borders, input strokes |
-| **Card Surface** | `rgba(250, 250, 248, 0.78)` | `rgba(11, 22, 42, 0.76)` | Translucent frosted Washi cards (`.card`, `.washi-surface`, `backdrop-filter: blur(10px)`) |
+| **Card Surface** | `rgba(250, 250, 248, 0.90)` | `rgba(11, 22, 42, 0.88)` | Static calm Washi cards (`.card`, `.washi-surface`) — zero `backdrop-filter` overhead on mobile |
 | **Featured Indigo Surface** | `#0A1A33` → `#071326` | `#162E54` → `#0A172D` | Featured landing Writing card & Dashboard Band Estimate card (`.card-indigo`) |
 
 ---
@@ -34,10 +34,20 @@ Loaded via Google Fonts across all 18 HTML pages:
 
 ---
 
-## Interactive Material & Signature Motion
+## Static Suminagashi Artwork & Zero-Animation Performance
 
-- **Suminagashi Fluid Ink Engine (`client/js/suminagashi.js`)**: Real-time WebGL GLSL fragment shader (with graceful 2D fallback) rendering painterly triple domain-warped FBM marbled indigo currents, translucent watercolor washes, handmade Washi paper grain, a glossy elliptical ink pool with branching dendritic trails, and organic feathered chrysanthemum blooms gliding continuously in an autonomous water stream (no pointer or click interference). Supports five variants (`hero`, `ambient`, `auth`, `indigo`, `chrysanthemum`) plus `mountAmbientSuminagashi()` for a full-viewport background behind Dashboard, all study modules, and Admin pages. Crossfades seamlessly when `html.dark` toggles, pauses off-screen via `IntersectionObserver`, and renders a serene still frame under `prefers-reduced-motion: reduce`.
-- **Theme Transition (`client/js/theme.js`)**: Circular View Transitions API ripple expanding from the theme toggle button.
+- **Pre-baked Page-Specific Static WebP Suminagashi Motifs (`client/media/suminagashi/`)**: Eight distinct traditional Japanese ink motifs (each with matched Light Washi & Dark Nocturnal `.webp` plates, ~11–69 KB each) rendered purely via CSS (`background-image` in `client/css/custom.css`):
+  - **Landing (`index.html`)**: *Suimen Basin* — focal mid-right indigo ink pool & diagonal river (`basin-*.webp`), paired with *Deep Indigo Smoke* (`indigo-card.webp`) and *Kiku Bloom* (`bloom-*.webp`) feature cards.
+  - **Login & Register**: *Enso Twin Ripples* — fluid-merged concentric dual-brush ponds (`auth-*.webp`).
+  - **Dashboard**: *Nagare Stream* — broad horizontal river bands framing the top & lower horizon (`dashboard-*.webp`).
+  - **Reading**: *Bokashi Mist* — ultra-calm graded edge mist leaving 80%+ clean Washi paper for long passages (`reading-*.webp`).
+  - **Listening**: *Hamon Ripples* — intersecting acoustic pond ripples (`listening-*.webp`).
+  - **Writing**: *Sumi Brush Sweep* — expressive calligraphic diagonal marbled ink tide (`writing-*.webp`).
+  - **Speaking**: *Kiku Plumes* — breath-fanned chrysanthemum ink plumes (`speaking-*.webp`).
+  - **Vocabulary & Admin**: *Yohaku Drift* — sparse corner ink wisps preserving open negative space (`vocab-*.webp`).
+  - Zero WebGL contexts, zero `requestAnimationFrame` loops, zero GPU battery drain on older mobile devices, cached via `Cache-Control: public, max-age=3600, stale-while-revalidate=86400`.
+- **Instant Theme Switching (`client/js/theme.js`)**: Toggles `html.dark` synchronously with zero View Transitions clip-path overhead.
+- **Compiled Static Tailwind CSS (`client/css/tailwind.css`)**: Pre-compiled minified CSS (~54 KB) eliminating runtime CDN compilation.
 
 ---
 

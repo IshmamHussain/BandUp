@@ -1,10 +1,10 @@
 import { api } from '../api.js';
 import { toast } from '../toast.js';
-import { initThemeToggles } from '../theme.js';
-import { mountAmbientSuminagashi } from '../suminagashi.js';
+import { initThemeToggles } from '../theme.js?v=3';
+import { mountAmbientSuminagashi } from '../suminagashi.js?v=3';
 
 initThemeToggles();
-mountAmbientSuminagashi();
+mountAmbientSuminagashi('speaking');
 
 const el = (id) => document.getElementById(id);
 

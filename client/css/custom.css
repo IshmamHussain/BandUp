@@ -12,7 +12,7 @@
   --mist: #DDE2E8;
   --paper-white: #F6F7F9;
   --washi-base: #F3F2EE;
-  --surface-card: rgba(250, 250, 248, 0.78);
+  --surface-card: rgba(250, 250, 248, 0.90);
   --surface-elevated: #FFFFFF;
   --brand-50: #F2F5FA;
   --brand-500: #355078;
@@ -35,7 +35,7 @@
   --mist: rgba(174, 182, 194, 0.16);
   --paper-white: #060D1A;
   --washi-base: #091324;
-  --surface-card: rgba(11, 22, 42, 0.76);
+  --surface-card: rgba(11, 22, 42, 0.88);
   --surface-elevated: #0E1D35;
   --brand-50: rgba(30, 45, 74, 0.35);
   --brand-500: #7DA2D1;
@@ -49,18 +49,8 @@
   --ink-target: #E6EFFA;
 }
 
-/* ---- Theme-switch circular ripple (View Transitions API) ---- */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 9999; }
-
 /* ---- Browser surfaces themed from palette ---- */
 html {
-  scroll-behavior: smooth;
   background-color: var(--washi-base);
   color: var(--ink);
   text-underline-offset: 0.22em;
@@ -135,37 +125,99 @@ html.dark body::before {
   -webkit-text-fill-color: currentColor;
 }
 
-/* ---- Ambient full-viewport Suminagashi layer for Dashboard & Modules ---- */
+/* ---- Static Suminagashi Page-Specific Motifs (Zero WebGL / Zero Animations) ---- */
+.suminagashi-basin-bg {
+  background-color: var(--washi-base);
+  background-image: url('/media/suminagashi/basin-light.webp');
+  background-size: cover;
+  background-position: 78% center;
+  background-repeat: no-repeat;
+}
+.dark .suminagashi-basin-bg {
+  background-image: url('/media/suminagashi/basin-dark.webp');
+}
+
+/* Auth pages (Login & Register): Enso twin concentric ripples */
+.suminagashi-auth-bg {
+  background-color: var(--washi-base);
+  background-image: url('/media/suminagashi/auth-light.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.dark .suminagashi-auth-bg {
+  background-image: url('/media/suminagashi/auth-dark.webp');
+}
+
+/* Authenticated workspace pages: per-module static Japanese ink motifs */
 .suminagashi-ambient-layer {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background-color: var(--washi-base);
+  background-image: url('/media/suminagashi/dashboard-light.webp');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
 }
-.suminagashi-ambient-layer canvas {
-  opacity: 0.92;
+.dark .suminagashi-ambient-layer {
+  background-image: url('/media/suminagashi/dashboard-dark.webp');
 }
-.dark .suminagashi-ambient-layer canvas {
-  opacity: 0.88;
+
+.suminagashi-ambient-layer[data-motif="reading"] {
+  background-image: url('/media/suminagashi/reading-light.webp');
 }
+.dark .suminagashi-ambient-layer[data-motif="reading"] {
+  background-image: url('/media/suminagashi/reading-dark.webp');
+}
+
+.suminagashi-ambient-layer[data-motif="listening"] {
+  background-image: url('/media/suminagashi/listening-light.webp');
+}
+.dark .suminagashi-ambient-layer[data-motif="listening"] {
+  background-image: url('/media/suminagashi/listening-dark.webp');
+}
+
+.suminagashi-ambient-layer[data-motif="writing"] {
+  background-image: url('/media/suminagashi/writing-light.webp');
+}
+.dark .suminagashi-ambient-layer[data-motif="writing"] {
+  background-image: url('/media/suminagashi/writing-dark.webp');
+}
+
+.suminagashi-ambient-layer[data-motif="speaking"] {
+  background-image: url('/media/suminagashi/speaking-light.webp');
+}
+.dark .suminagashi-ambient-layer[data-motif="speaking"] {
+  background-image: url('/media/suminagashi/speaking-dark.webp');
+}
+
+.suminagashi-ambient-layer[data-motif="vocabulary"] {
+  background-image: url('/media/suminagashi/vocab-light.webp');
+}
+.dark .suminagashi-ambient-layer[data-motif="vocabulary"] {
+  background-image: url('/media/suminagashi/vocab-dark.webp');
+}
+
 .suminagashi-ambient-veil {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
     118deg,
-    rgba(243, 242, 238, 0.50) 0%,
-    rgba(243, 242, 238, 0.18) 54%,
-    rgba(243, 242, 238, 0.04) 100%
+    rgba(243, 242, 238, 0.42) 0%,
+    rgba(243, 242, 238, 0.14) 52%,
+    rgba(243, 242, 238, 0.0) 100%
   );
 }
 .dark .suminagashi-ambient-veil {
   background: linear-gradient(
     118deg,
-    rgba(6, 13, 26, 0.56) 0%,
-    rgba(6, 13, 26, 0.22) 54%,
-    rgba(6, 13, 26, 0.08) 100%
+    rgba(6, 13, 26, 0.48) 0%,
+    rgba(6, 13, 26, 0.18) 52%,
+    rgba(6, 13, 26, 0.04) 100%
   );
 }
 
@@ -179,18 +231,26 @@ body > div.md\:pl-64 {
 .washi-surface {
   background: var(--surface-card);
   border: 1px solid var(--mist);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+}
+
+.card-bloom {
+  background-color: var(--surface-card);
+  background-image: url('/media/suminagashi/bloom-light.webp');
+  background-size: cover;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  border: 1px solid var(--mist);
+}
+.dark .card-bloom {
+  background-image: url('/media/suminagashi/bloom-dark.webp');
 }
 
 .card {
   border-radius: 0.75rem;
   background: var(--surface-card);
   border: 1px solid var(--mist);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.06);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.15s ease;
 }
 .dark .card {
   background: var(--surface-card);
@@ -198,9 +258,12 @@ body > div.md\:pl-64 {
   box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.5);
 }
 
-/* Deep Indigo featured surface (Suimen hero dark card) */
+/* Deep Indigo featured surface (Suimen hero dark card & Dashboard band estimate) */
 .card-indigo {
-  background: linear-gradient(155deg, #0D203F 0%, #0A1A33 55%, #071326 100%);
+  background-color: #0A1A33;
+  background-image: url('/media/suminagashi/indigo-card.webp');
+  background-size: cover;
+  background-position: center;
   color: #F6F7F9;
   border: 1px solid rgba(220, 231, 247, 0.14);
   box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.42);
@@ -208,7 +271,7 @@ body > div.md\:pl-64 {
   overflow: hidden;
 }
 .dark .card-indigo {
-  background: linear-gradient(155deg, #162E54 0%, #0E203C 60%, #0A172D 100%);
+  background-color: #0E203C;
   border-color: rgba(174, 182, 194, 0.26);
 }
 
@@ -342,18 +405,13 @@ body > div.md\:pl-64 {
 .accordion-chevron { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .accordion-open .accordion-chevron { transform: rotate(180deg); }
 
-/* ---- Skeleton pulse ---- */
+/* ---- Static skeleton placeholder (no continuous animation loop) ---- */
 .skeleton {
   position: relative;
   background: rgba(174, 182, 194, 0.24);
   border-radius: 0.375rem;
-  animation: skeleton-breathe 1.8s ease-in-out infinite;
 }
 .dark .skeleton { background: rgba(148, 174, 210, 0.12); }
-@keyframes skeleton-breathe {
-  0%, 100% { opacity: 0.9; }
-  50% { opacity: 0.45; }
-}
 
 /* ---- Toasts ---- */
 #toast-root {
@@ -379,14 +437,11 @@ body > div.md\:pl-64 {
   font-weight: 500;
   color: #F6F7F9;
   box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.38);
-  animation: toast-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.toast.leaving { animation: toast-out 0.22s ease forwards; }
+.toast.leaving { opacity: 0; }
 .toast-success { background: #0A1A33; border: 1px solid rgba(220, 231, 247, 0.18); }
 .toast-error { background: #7F1D1D; border: 1px solid rgba(254, 202, 202, 0.2); }
 .toast-info { background: #1E2D4A; border: 1px solid rgba(220, 231, 247, 0.18); }
-@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
-@keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
 
 /* ---- Vocabulary flip cards ---- */
 .flip-scene { perspective: 1200px; }
@@ -439,17 +494,14 @@ body > div.md\:pl-64 {
 }
 .nav-dot:hover { border-color: var(--indigo-depth); transform: translateY(-1px); }
 
-/* ---- Subtle page enter ---- */
-.page-enter { animation: page-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes page-in { from { opacity: 0; transform: translateY(5px); } }
+/* ---- Static page container (no entrance animation) ---- */
+.page-enter { opacity: 1; }
 
 /* ---- Modal ---- */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(6, 13, 26, 0.56);
-  backdrop-filter: blur(4px);
+  background: rgba(6, 13, 26, 0.62);
   display: grid; place-items: center;
-  animation: page-in 0.2s ease;
 }
 .modal-backdrop.hidden { display: none; }
 
@@ -499,10 +551,8 @@ body > div.md\:pl-64 {
 /* ---- Admin modal ---- */
 .admin-modal {
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(6, 13, 26, 0.62);
-  backdrop-filter: blur(4px);
+  background: rgba(6, 13, 26, 0.66);
   display: grid; place-items: center;
-  animation: page-in 0.2s ease;
 }
 .admin-modal.hidden { display: none; }
 .admin-modal-body {
@@ -540,25 +590,18 @@ select.admin-input {
   background-repeat: no-repeat; background-position: right 0.75rem center; padding-right: 2rem;
 }
 
-/* ---- Speaking & study transitions (calm, zero neon slop) ---- */
-@keyframes stagger-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+/* ---- Speaking & study cards (static, zero decorative animations) ---- */
 .stagger-card {
-  opacity: 0;
-  animation: stagger-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 1;
 }
 
 .topic-card {
   position: relative;
   overflow: hidden;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: border-color 0.15s ease;
 }
 .topic-card:hover {
-  transform: translateY(-2px);
   border-color: var(--indigo-depth);
-  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.14);
 }
 
 .band-ring {
@@ -599,59 +642,42 @@ select.admin-input {
 }
 .waveform-wrap canvas { display: block; width: 100%; height: 100%; }
 
-.recording-glow { animation: rec-glow 2s ease-in-out infinite; }
-@keyframes rec-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.35); }
-  50%      { box-shadow: 0 0 0 12px rgba(185, 28, 28, 0); }
-}
+.recording-glow { box-shadow: 0 0 0 6px rgba(185, 28, 28, 0.25); }
 
-.timer-recording { color: #B91C1C; animation: timer-pulse 1.5s ease-in-out infinite; }
+.timer-recording { color: #B91C1C; }
 .dark .timer-recording { color: #F87171; }
-@keyframes timer-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
 
 .speaking-glass {
   background: var(--surface-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--mist);
   box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
 }
 
-.speak-state { transition: opacity 0.35s ease, transform 0.35s ease; }
-.speak-state-exit { opacity: 0; transform: scale(0.97); pointer-events: none; }
+.speak-state { transition: opacity 0.2s ease; }
+.speak-state-exit { opacity: 0; pointer-events: none; }
 
 .wave-bar {
   display: inline-block;
   width: 2.5px;
   background: var(--indigo-depth);
   border-radius: 2px;
-  animation: wave-idle 1.2s ease-in-out infinite alternate;
 }
-.wave-bar:nth-child(2) { animation-delay: 0.15s; }
-.wave-bar:nth-child(3) { animation-delay: 0.3s; }
-.wave-bar:nth-child(4) { animation-delay: 0.1s; }
-.wave-bar:nth-child(5) { animation-delay: 0.25s; }
-.wave-bar:nth-child(6) { animation-delay: 0.35s; }
-.wave-bar:nth-child(7) { animation-delay: 0.2s; }
-@keyframes wave-idle { 0% { height: 6px; } 100% { height: 24px; } }
 
-.criteria-card { transition: transform 0.2s ease, border-color 0.2s ease; }
-.criteria-card:hover { transform: translateY(-2px); border-color: var(--indigo-depth); }
+.criteria-card { transition: border-color 0.15s ease; }
+.criteria-card:hover { border-color: var(--indigo-depth); }
 
-/* Dashboard module cards (clean hairline lift, replacing neon glow-card-* slop) */
+/* Dashboard module cards (static calm hairline hover) */
 .glow-card-cyan,
 .glow-card-blue,
 .glow-card-purple,
 .glow-card-green {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.15s ease;
 }
 .glow-card-cyan:hover,
 .glow-card-blue:hover,
 .glow-card-purple:hover,
 .glow-card-green:hover {
   border-color: var(--indigo-depth) !important;
-  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.18) !important;
-  transform: translateY(-2px);
 }
 
 /* Respect reduced motion */

@@ -1,5 +1,5 @@
 // Writing module: essay editor, AI evaluation display, submission history, progress charts.
-import { initShell } from '../shell.js';
+import { initShell } from '../shell.js?v=3';
 import { api } from '../api.js';
 import { toast } from '../toast.js';
 import { renderGauge } from '../gauge.js';

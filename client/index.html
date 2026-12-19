@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/custom.css">
-  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/custom.css?v=3">
+  <link rel="stylesheet" href="/css/tailwind.css?v=3">
 </head>
 <body class="min-h-screen bg-washi-200 dark:bg-ink-950 text-brand-700 dark:text-slate-100 antialiased">
 
   <!-- ===== Slender Left Vertical Rail (Desktop) ===== -->
-  <aside class="hidden lg:flex fixed inset-y-0 left-0 z-40 w-[212px] flex-col justify-between bg-[#F7F6F2]/95 dark:bg-[#081222]/95 backdrop-blur-md border-r border-washi-400 dark:border-white/10">
+  <aside class="hidden lg:flex fixed inset-y-0 left-0 z-40 w-[212px] flex-col justify-between bg-[#F7F6F2] dark:bg-[#081222] border-r border-washi-400 dark:border-white/10">
     <div>
       <a href="/" class="flex flex-col items-center justify-center gap-2.5 px-6 py-7 border-b border-washi-400 dark:border-white/10 group">
         <div class="w-12 h-12 rounded-full border border-brand-700/80 dark:border-slate-200/80 p-1.5 bg-white/80 dark:bg-ink-900 grid place-items-center transition-transform duration-300 group-hover:scale-105">
@@ -80,20 +80,20 @@
   </aside>
 
   <!-- ===== Mobile Top Bar (< lg) ===== -->
-  <header class="lg:hidden sticky top-0 z-40 h-16 px-4 sm:px-6 flex items-center justify-between bg-[#F7F6F2]/90 dark:bg-[#081222]/90 backdrop-blur-md border-b border-washi-400 dark:border-white/10">
-    <a href="/" class="flex items-center gap-2.5">
+  <header class="lg:hidden sticky top-0 z-40 h-16 px-3.5 sm:px-6 flex items-center justify-between gap-2 bg-[#F7F6F2] dark:bg-[#081222] border-b border-washi-400 dark:border-white/10">
+    <a href="/" class="flex items-center gap-2 shrink-0">
       <div class="w-8 h-8 rounded-full border border-brand-700/80 dark:border-slate-200/80 p-1 bg-white dark:bg-ink-900">
         <img src="/favicon.png" alt="BandUp" class="w-full h-full object-contain rounded-full">
       </div>
-      <span class="font-display font-medium text-sm tracking-[0.22em] uppercase">BandUp</span>
+      <span class="font-display font-medium text-xs sm:text-sm tracking-[0.16em] sm:tracking-[0.22em] uppercase">BandUp</span>
     </a>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <button data-theme-toggle class="p-2 rounded-md border border-washi-400 dark:border-white/15 text-brand-700 dark:text-slate-200" aria-label="Toggle theme">
         <span data-icon-moon><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></span>
         <span data-icon-sun class="hidden"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2"/></svg></span>
       </button>
-      <a href="/pages/login.html" id="nav-login-mobile" class="px-3 py-1.5 font-display text-xs tracking-[0.12em] uppercase text-washi-600 dark:text-slate-300">Log in</a>
-      <a href="/pages/register.html" id="nav-cta-mobile" class="btn-ink !py-2 !px-3.5 !text-[11px]">Start Free</a>
+      <a href="/pages/login.html" id="nav-login-mobile" class="px-2 sm:px-3 py-1.5 font-display text-[11px] sm:text-xs tracking-[0.1em] uppercase text-washi-600 dark:text-slate-300">Log in</a>
+      <a href="/pages/register.html" id="nav-cta-mobile" class="btn-ink !py-2 !px-3 !text-[10px] sm:!text-[11px] whitespace-nowrap">Start Free</a>
     </div>
   </header>
 
@@ -102,8 +102,8 @@
 
     <!-- ===== Hero + 4-Module Suminagashi Basin ===== -->
     <section class="relative min-h-[calc(100vh-4rem)] lg:min-h-screen flex flex-col justify-between overflow-hidden border-b border-washi-400 dark:border-white/10">
-      <!-- Autonomous Flowing Suminagashi Fluid Ink Canvas -->
-      <canvas id="suminagashi-hero" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+      <!-- Static Suminagashi Fluid Ink Backdrop (pure CSS WebP, zero GPU animation) -->
+      <div class="absolute inset-0 suminagashi-basin-bg pointer-events-none z-0" aria-hidden="true"></div>
       <!-- Gentle legibility veil on the left reading margin -->
       <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-[#F3F2EE]/60 via-[#F3F2EE]/15 to-transparent dark:from-[#060D1A]/65 dark:via-[#060D1A]/20 dark:to-transparent"></div>
 
@@ -133,8 +133,7 @@
           <!-- 4-Card Bottom Architectural Module Row (Suimen Composition) -->
           <div id="modules" class="mt-16 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <!-- Featured Deep Indigo Card: Writing AI -->
-            <a href="/pages/writing.html" class="card-indigo rounded-xl p-6 flex flex-col justify-between min-h-[240px] group transition-transform duration-300 hover:-translate-y-1">
-              <canvas id="card-indigo-ink" class="absolute inset-0 w-full h-full opacity-90 pointer-events-none" aria-hidden="true"></canvas>
+            <a href="/pages/writing.html" class="card-indigo rounded-xl p-6 flex flex-col justify-between min-h-[240px] group">
               <div class="relative z-10">
                 <span class="font-display text-[10px] tracking-[0.18em] uppercase text-slate-300/80">Writing Examiner</span>
                 <h2 class="font-display font-light text-2xl text-white mt-2 leading-snug">Task 1 &amp; Task 2<br>Rubric Grading</h2>
@@ -147,8 +146,7 @@
             </a>
 
             <!-- Card 2: Speaking AI -->
-            <a href="/pages/speaking.html" class="washi-surface relative overflow-hidden rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-all duration-300 hover:-translate-y-1">
-              <canvas id="card-speaking-bloom" class="absolute inset-0 w-full h-full opacity-60 dark:opacity-50 pointer-events-none" aria-hidden="true"></canvas>
+            <a href="/pages/speaking.html" class="card-bloom relative overflow-hidden rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-colors">
               <div class="relative z-10">
                 <span class="font-display text-[10px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Speaking Studio</span>
                 <h2 class="font-display font-light text-2xl text-brand-700 dark:text-slate-100 mt-2 leading-snug">Voice Waveform<br>&amp; Fluency Check</h2>
@@ -163,7 +161,7 @@
             </a>
 
             <!-- Card 3: Reading & Listening (with 5-Step Band Pigment Dots) -->
-            <a href="/pages/reading.html" class="washi-surface rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-all duration-300 hover:-translate-y-1">
+            <a href="/pages/reading.html" class="washi-surface rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-colors">
               <div>
                 <span class="font-display text-[10px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Timed Papers</span>
                 <h2 class="font-display font-light text-2xl text-brand-700 dark:text-slate-100 mt-2 leading-snug">Reading &amp;<br>Listening</h2>
@@ -185,7 +183,7 @@
             </a>
 
             <!-- Card 4: Band 6–9 Vocabulary -->
-            <a href="/pages/vocabulary.html" class="washi-surface rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-all duration-300 hover:-translate-y-1">
+            <a href="/pages/vocabulary.html" class="washi-surface rounded-xl p-6 flex flex-col justify-between min-h-[240px] group hover:border-brand-700 dark:hover:border-slate-200 transition-colors">
               <div>
                 <span class="font-display text-[10px] tracking-[0.18em] uppercase text-washi-600 dark:text-slate-400">Lexical Archive</span>
                 <h2 class="font-display font-light text-2xl text-brand-700 dark:text-slate-100 mt-2 leading-snug">Band 6–9<br>Vocabulary</h2>
@@ -386,17 +384,11 @@
   </div>
 
   <script type="module">
-    import { initThemeToggles } from '/js/theme.js';
+    import { initThemeToggles } from '/js/theme.js?v=3';
     import { renderGauge } from '/js/gauge.js';
     import { api } from '/js/api.js';
-    import { initSuminagashi } from '/js/suminagashi.js';
 
     initThemeToggles();
-
-    // Live Suminagashi fluid ink basins (autonomous flowing stream)
-    initSuminagashi(document.getElementById('suminagashi-hero'), { variant: 'hero' });
-    initSuminagashi(document.getElementById('card-indigo-ink'), { variant: 'indigo' });
-    initSuminagashi(document.getElementById('card-speaking-bloom'), { variant: 'chrysanthemum' });
 
     renderGauge(document.getElementById('hero-gauge'), { value: 7.5, target: 8, label: 'Sample band', size: 210 });
 

@@ -1,8 +1,8 @@
 // Admin shell: Suminagashi slender left rail, topbar, role guard.
 import { adminApi } from './admin-api.js';
-import { initThemeToggles } from './theme.js';
+import { initThemeToggles } from './theme.js?v=3';
 import { toast } from './toast.js';
-import { mountAmbientSuminagashi } from './suminagashi.js';
+import { mountAmbientSuminagashi } from './suminagashi.js?v=3';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Overview', href: '/pages/admin/dashboard.html',
@@ -27,7 +27,7 @@ function iconSvg(paths, cls = 'w-4 h-4') {
 }
 
 export async function initAdminShell({ active, title }) {
-  mountAmbientSuminagashi();
+  mountAmbientSuminagashi(active);
 
   let user;
   try {
@@ -47,8 +47,8 @@ export async function initAdminShell({ active, title }) {
   const aside = document.createElement('aside');
   aside.id = 'sidebar';
   aside.className =
-    'fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 transition-transform duration-300 ' +
-    'bg-[#F7F6F2]/95 dark:bg-[#081222]/95 backdrop-blur-md border-r border-washi-400 dark:border-white/10 flex flex-col';
+    'fixed inset-y-0 left-0 z-50 w-64 -translate-x-full md:translate-x-0 transition-transform duration-200 ' +
+    'bg-[#F7F6F2] dark:bg-[#081222] border-r border-washi-400 dark:border-white/10 flex flex-col';
   aside.innerHTML = `
     <a href="/pages/admin/dashboard.html" class="flex flex-col items-center justify-center gap-2 px-6 py-6 border-b border-washi-400 dark:border-white/10">
       <div class="w-11 h-11 rounded-full border border-brand-700/80 dark:border-slate-200/80 p-1.5 bg-white/80 dark:bg-ink-900 grid place-items-center">
@@ -98,7 +98,7 @@ export async function initAdminShell({ active, title }) {
   const topbar = document.getElementById('topbar');
   topbar.className =
     'sticky top-0 z-30 h-16 flex items-center gap-3 px-4 sm:px-8 ' +
-    'bg-[#F3F2EE]/90 dark:bg-[#060D1A]/90 backdrop-blur-md border-b border-washi-400 dark:border-white/10';
+    'bg-[#F3F2EE]/95 dark:bg-[#060D1A]/95 border-b border-washi-400 dark:border-white/10';
   topbar.innerHTML = `
     <button id="menu-btn" class="md:hidden p-2 -ml-2 rounded-md text-brand-700 dark:text-slate-200" aria-label="Open menu">
       ${iconSvg('<path d="M4 6h16M4 12h16M4 18h16"/>', 'w-5 h-5')}

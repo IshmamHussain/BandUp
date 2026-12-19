@@ -8,8 +8,8 @@
   <script>if(localStorage.theme==='dark'||(!('theme' in localStorage)&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/custom.css">
-  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/custom.css?v=3">
+  <link rel="stylesheet" href="/css/tailwind.css?v=3">
 </head>
 <body class="min-h-screen bg-washi-200 dark:bg-ink-950 text-brand-700 dark:text-slate-100 antialiased">
 
@@ -17,7 +17,7 @@
     <header id="topbar"></header>
 
     <!-- Exam bar: back link, title, timer, navigator -->
-    <div class="sticky top-16 z-20 bg-[#F3F2EE]/90 dark:bg-[#060D1A]/90 backdrop-blur-md border-b border-washi-400 dark:border-white/10">
+    <div class="sticky top-16 z-20 bg-[#F3F2EE]/95 dark:bg-[#060D1A]/95 border-b border-washi-400 dark:border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
         <a href="/pages/listening.html" class="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
@@ -81,6 +81,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/pages/listening-test.js"></script>
+  <script type="module" src="/js/pages/listening-test.js?v=3"></script>
 </body>
 </html>

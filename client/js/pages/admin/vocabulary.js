@@ -1,4 +1,4 @@
-import { initAdminShell } from '../../admin-shell.js';
+import { initAdminShell } from '../../admin-shell.js?v=3';
 import { adminApi } from '../../admin-api.js';
 import { buildCrudPage } from '../../admin-crud.js';
 

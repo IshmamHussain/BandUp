@@ -9,15 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/custom.css">
-  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/custom.css?v=3">
+  <link rel="stylesheet" href="/css/tailwind.css?v=3">
 </head>
 <body class="min-h-screen bg-washi-200 dark:bg-ink-950 text-brand-700 dark:text-slate-100 antialiased">
 
   <main class="min-h-screen grid lg:grid-cols-12 relative z-10">
     <!-- Left: Serene Suminagashi Ink Basin Panel -->
     <div class="hidden lg:flex lg:col-span-7 relative flex-col justify-between overflow-hidden border-r border-washi-400 dark:border-white/10 p-12 select-none">
-      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true"></canvas>
+      <div class="absolute inset-0 suminagashi-auth-bg pointer-events-none z-0" aria-hidden="true"></div>
       <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#F3F2EE]/75 via-[#F3F2EE]/35 to-[#F3F2EE]/85 dark:from-[#060D1A]/80 dark:via-[#060D1A]/40 dark:to-[#060D1A]/90"></div>
 
       <!-- Top Brand Mark -->
@@ -110,7 +110,7 @@
                   class="input-ink pr-11" placeholder="••••••••">
                 <button type="button" id="toggle-password"
                   class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-washi-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-slate-100 transition"
-                  aria-label="Toggle password visibility">
+                  aria-label="Show password" aria-pressed="false" title="Show password">
                   <svg id="eye-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                     <circle cx="12" cy="12" r="3" />
@@ -169,11 +169,9 @@
 
   <script type="module">
     import { api } from '/js/api.js';
-    import { initThemeToggles } from '/js/theme.js';
-    import { initSuminagashi } from '/js/suminagashi.js';
+    import { initThemeToggles } from '/js/theme.js?v=3';
 
     initThemeToggles();
-    initSuminagashi(document.getElementById('hero-canvas'), { variant: 'auth' });
 
     const passwordInput = document.getElementById('password');
     const togglePasswordBtn = document.getElementById('toggle-password');
@@ -182,10 +180,14 @@
 
     if (togglePasswordBtn && passwordInput) {
       togglePasswordBtn.addEventListener('click', () => {
-        const isPassword = passwordInput.type === 'password';
-        passwordInput.type = isPassword ? 'text' : 'password';
-        eyeIcon.classList.toggle('hidden', isPassword);
-        eyeOffIcon.classList.toggle('hidden', !isPassword);
+        const showing = passwordInput.type === 'password';
+        passwordInput.type = showing ? 'text' : 'password';
+        eyeIcon.classList.toggle('hidden', showing);
+        eyeOffIcon.classList.toggle('hidden', !showing);
+        togglePasswordBtn.setAttribute('aria-pressed', String(showing));
+        const label = showing ? 'Hide password' : 'Show password';
+        togglePasswordBtn.setAttribute('aria-label', label);
+        togglePasswordBtn.title = label;
       });
     }
 
