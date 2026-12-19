@@ -34,7 +34,7 @@ export async function initShell({ active, title }) {
   try {
     user = await api.me();
   } catch {
-    window.location.href = '/pages/login.html';
+    window.location.replace('/pages/login.html');
     return new Promise(() => {});
   }
 
@@ -129,14 +129,28 @@ export async function initShell({ active, title }) {
       <div class="grid place-items-center w-8 h-8 rounded-full bg-brand-700 dark:bg-slate-100 text-white dark:text-ink-950 font-display text-xs font-medium" title="${user.name}">${initial}</div>
     </div>`;
 
+  async function performLogout() {
+    await api.logout();
+    window.location.replace('/pages/login.html');
+  }
+
   topbar.querySelector('#menu-btn').addEventListener('click', openSidebar);
   aside.querySelector('#logout-btn').addEventListener('click', async () => {
     try {
-      await api.logout();
-      window.location.href = '/pages/login.html';
+      await performLogout();
     } catch {
       toast('Could not log out. Please try again.', 'error');
     }
+  });
+
+  // Belt-and-suspenders: if a browser ever restores this page from BFCache
+  // after logout, immediately hide and redirect to login.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    api.me().catch(() => {
+      document.documentElement.style.visibility = 'hidden';
+      window.location.replace('/pages/login.html');
+    });
   });
 
   initThemeToggles();

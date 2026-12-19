@@ -33,7 +33,7 @@ export async function initAdminShell({ active, title }) {
   try {
     user = await adminApi.me();
   } catch {
-    window.location.href = '/pages/login.html';
+    window.location.replace('/pages/login.html');
     return new Promise(() => {});
   }
 
@@ -115,14 +115,28 @@ export async function initAdminShell({ active, title }) {
       </div>
     </div>`;
 
+  async function performLogout() {
+    await adminApi.logout();
+    window.location.replace('/pages/login.html');
+  }
+
   topbar.querySelector('#menu-btn').addEventListener('click', openSidebar);
   aside.querySelector('#logout-btn').addEventListener('click', async () => {
     try {
-      await adminApi.logout();
-      window.location.href = '/pages/login.html';
+      await performLogout();
     } catch {
       toast('Could not log out. Please try again.', 'error');
     }
+  });
+
+  // Belt-and-suspenders: if a browser ever restores this page from BFCache
+  // after logout, immediately hide and redirect to login.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    adminApi.me().catch(() => {
+      document.documentElement.style.visibility = 'hidden';
+      window.location.replace('/pages/login.html');
+    });
   });
 
   initThemeToggles();

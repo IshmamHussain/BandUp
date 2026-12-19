@@ -2,10 +2,11 @@
 // error handling, JSON parsing, and credentials work one way everywhere.
 // The JWT lives in an HTTP-only cookie - JS never sees or stores tokens.
 
-async function request(path, { method = 'GET', body } = {}) {
+async function request(path, { method = 'GET', body, cache } = {}) {
   const res = await fetch(`/api${path}`, {
     method,
     credentials: 'same-origin',
+    cache,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -29,8 +30,8 @@ export const api = {
   // Auth
   register: (body) => request('/auth/register', { method: 'POST', body }),
   login: (body) => request('/auth/login', { method: 'POST', body }),
-  logout: () => request('/auth/logout', { method: 'POST' }),
-  me: () => request('/auth/me'),
+  logout: () => request('/auth/logout', { method: 'POST', cache: 'no-store' }),
+  me: () => request('/auth/me', { cache: 'no-store' }),
   updateGoals: (body) => request('/auth/goals', { method: 'PATCH', body }),
 
   // Reading

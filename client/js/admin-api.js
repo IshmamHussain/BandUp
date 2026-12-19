@@ -1,8 +1,9 @@
 // Admin API client. Extends the same request() pattern as api.js.
-async function request(path, { method = 'GET', body } = {}) {
+async function request(path, { method = 'GET', body, cache } = {}) {
   const res = await fetch(`/api${path}`, {
     method,
     credentials: 'same-origin',
+    cache,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -72,6 +73,6 @@ export const adminApi = {
   deleteStudent: (id) => request(`/admin/students/${id}`, { method: 'DELETE' }),
 
   // Reuse user API
-  me: () => request('/auth/me'),
-  logout: () => request('/auth/logout', { method: 'POST' }),
+  me: () => request('/auth/me', { cache: 'no-store' }),
+  logout: () => request('/auth/logout', { method: 'POST', cache: 'no-store' }),
 };

@@ -131,7 +131,7 @@
 
             <button id="submit-btn" type="submit"
               class="btn-ink w-full !py-3.5 disabled:opacity-60 disabled:cursor-not-allowed group">
-              <span id="btn-text">Log in to Workspace</span>
+              <span id="btn-text">Log in</span>
               <svg id="btn-arrow" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M9 6l6 6-6 6" />
               </svg>
@@ -206,6 +206,18 @@
 
     let isAdminMode = false;
 
+    function resetSubmitButton() {
+      submitBtn.disabled = false;
+      btnText.textContent = 'Log in';
+      btnSpinner.classList.add('hidden');
+      if (btnArrow) btnArrow.classList.remove('hidden');
+    }
+
+    // Never leave the submit button stuck disabled when restored from browser history.
+    window.addEventListener('pageshow', () => {
+      resetSubmitButton();
+    });
+
     function setAdminMode(enabled) {
       isAdminMode = enabled;
       if (enabled) {
@@ -215,7 +227,7 @@
         registerLink.classList.add('hidden');
         formHeading.textContent = 'Admin Sign In';
         formSubheading.textContent = 'Access the BandUp management workspace.';
-        btnText.textContent = 'Log in as Administrator';
+        btnText.textContent = 'Log in';
       } else {
         adminBanner.classList.add('hidden');
         adminBanner.classList.remove('flex');
@@ -223,7 +235,7 @@
         registerLink.classList.remove('hidden');
         formHeading.textContent = 'Welcome back';
         formSubheading.textContent = 'Sign in to access your IELTS examination workspace.';
-        btnText.textContent = 'Log in to Workspace';
+        btnText.textContent = 'Log in';
       }
     }
 
@@ -261,20 +273,17 @@
           if (data.role !== 'admin') {
             throw new Error('This account does not have administrator privileges.');
           }
-          window.location.href = '/pages/admin/dashboard.html';
+          window.location.replace('/pages/admin/dashboard.html');
         } else {
           if (data.role === 'admin') {
             throw new Error('Please use the Admin Sign In option below.');
           }
-          window.location.href = '/pages/dashboard.html';
+          window.location.replace('/pages/dashboard.html');
         }
       } catch (err) {
         errorEl.textContent = err.message;
         errorEl.classList.remove('hidden');
-        submitBtn.disabled = false;
-        btnText.textContent = isAdminMode ? 'Log in as Administrator' : 'Log in to Workspace';
-        btnSpinner.classList.add('hidden');
-        if (btnArrow) btnArrow.classList.remove('hidden');
+        resetSubmitButton();
       }
     });
   </script>

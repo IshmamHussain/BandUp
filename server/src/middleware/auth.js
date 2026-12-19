@@ -15,6 +15,30 @@ import { env } from '../config/env.js';
 import { fail } from '../utils/helpers.js';
 import { findAuthState } from '../models/userModel.js';
 
+/**
+ * Resolves the authenticated user from the HTTP-only `token` cookie, validating
+ * both JWT signature and database `token_version`. Returns `null` when absent,
+ * invalid, or revoked (and clears stale revoked cookies).
+ */
+export async function resolveSessionUser(req, res) {
+  const token = req.cookies?.token;
+  if (!token) return null;
+
+  let payload;
+  try {
+    payload = jwt.verify(token, env.jwt.secret, { algorithms: ['HS256'] });
+  } catch {
+    return null;
+  }
+
+  const user = await findAuthState(payload.sub);
+  if (!user || !Number.isInteger(payload.tv) || payload.tv !== user.token_version) {
+    res.clearCookie('token', cookieOptions());
+    return null;
+  }
+  return { id: user.id, role: user.role, name: user.name };
+}
+
 export async function requireAuth(req, res, next) {
   const token = req.cookies?.token;
   if (!token) {

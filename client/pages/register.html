@@ -133,6 +133,10 @@
     const errorEl = document.getElementById('form-error');
     const successEl = document.getElementById('form-success');
     const submitBtn = document.getElementById('submit-btn');
+    window.addEventListener('pageshow', () => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create account';
+    });
     const password = document.getElementById('password');
     const togglePasswordBtn = document.getElementById('toggle-password');
     const eyeIcon = document.getElementById('eye-icon');

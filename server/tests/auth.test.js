@@ -93,3 +93,59 @@ test('logout revokes the session server-side', async () => {
   assert.equal((await app.request('POST', '/auth/logout', { cookie })).status, 200);
   assert.equal((await app.request('GET', '/auth/me', { cookie })).status, 401);
 });
+
+test('unauthenticated requests to workspace HTML redirect to login without sending HTML', async () => {
+  const origin = app.base.replace(/\/api$/, '');
+  for (const page of ['/pages/dashboard.html', '/pages/reading.html', '/pages/admin/dashboard.html']) {
+    const r = await fetch(`${origin}${page}`, { redirect: 'manual' });
+    assert.equal(r.status, 302, `${page} should redirect`);
+    assert.equal(r.headers.get('location'), '/pages/login.html');
+    assert.equal(r.headers.get('cache-control'), 'no-store');
+  }
+});
+
+test('signed-in requests to login.html redirect to dashboard', async () => {
+  const origin = app.base.replace(/\/api$/, '');
+  const stuCookie = await app.login('stu@example.com', PW);
+  const stuRes = await fetch(`${origin}/pages/login.html`, {
+    headers: { cookie: stuCookie },
+    redirect: 'manual',
+  });
+  assert.equal(stuRes.status, 302);
+  assert.equal(stuRes.headers.get('location'), '/pages/dashboard.html');
+  assert.equal(stuRes.headers.get('cache-control'), 'no-store');
+
+  const adminCookie = await app.login('boss@example.com', PW);
+  const adminRes = await fetch(`${origin}/pages/login.html`, {
+    headers: { cookie: adminCookie },
+    redirect: 'manual',
+  });
+  assert.equal(adminRes.status, 302);
+  assert.equal(adminRes.headers.get('location'), '/pages/admin/dashboard.html');
+  assert.equal(adminRes.headers.get('cache-control'), 'no-store');
+});
+
+test('after logout, workspace HTML immediately redirects to login with no-store', async () => {
+  const origin = app.base.replace(/\/api$/, '');
+  const cookie = await app.login('stu@example.com', PW);
+  const okDash = await fetch(`${origin}/pages/dashboard.html`, {
+    headers: { cookie },
+    redirect: 'manual',
+  });
+  assert.equal(okDash.status, 200);
+  assert.equal(okDash.headers.get('cache-control'), 'no-store');
+
+  await app.request('POST', '/auth/logout', { cookie });
+
+  const afterLogoutDash = await fetch(`${origin}/pages/dashboard.html`, {
+    headers: { cookie },
+    redirect: 'manual',
+  });
+  assert.equal(afterLogoutDash.status, 302);
+  assert.equal(afterLogoutDash.headers.get('location'), '/pages/login.html');
+  assert.equal(afterLogoutDash.headers.get('cache-control'), 'no-store');
+
+  const loginPage = await fetch(`${origin}/pages/login.html`, { redirect: 'manual' });
+  assert.equal(loginPage.status, 200);
+  assert.equal(loginPage.headers.get('cache-control'), 'no-store');
+});
